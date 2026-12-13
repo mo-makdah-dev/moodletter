@@ -142,7 +142,7 @@ const GroupUsersForm: React.FC<GroupUsersFormProps> = ({
                   </div>
                 ) : (
                   currentGroup.users.map((user) => (
-                    <div className="flex items-center justify-between p-3 bg-gray-50 rounded-md">
+                    <div key={user.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-md">
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium text-gray-900 truncate">
                           {user.name}
@@ -153,6 +153,7 @@ const GroupUsersForm: React.FC<GroupUsersFormProps> = ({
                       </div>
                       <button
                         type="button"
+                        aria-label={`Remove ${user.name}`}
                         onClick={() => handleRemoveUser(user.id)}
                         className="ml-2 p-1 text-red-500 hover:text-red-700 hover:bg-red-50 rounded transition-colors"
                       >

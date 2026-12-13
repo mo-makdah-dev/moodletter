@@ -32,6 +32,10 @@ export const LetterTemplate: React.FC<LetterTemplateProps> = ({
   // Ensure the URL is treated as absolute
   const getAbsoluteUrl = (url: string) => {
     if (!url) return "/";
+    // Keep local routes and fragments local for isolated previews.
+    if ((url.startsWith("/") && !url.startsWith("//")) || url.startsWith("#")) {
+      return url;
+    }
     // If it already has a protocol, use as-is
     if (url.startsWith("http://") || url.startsWith("https://")) {
       return url;
@@ -45,6 +49,17 @@ export const LetterTemplate: React.FC<LetterTemplateProps> = ({
   };
 
   const actionUrlText = getAbsoluteUrl(actionUrl);
+  let actionUrlObject: URL | null = null;
+  try {
+    actionUrlObject = new URL(actionUrlText, window.location.origin);
+  } catch {
+    // An unfinished URL in the live editor must not crash the preview.
+  }
+  const isLocal = actionUrlObject?.origin === window.location.origin;
+  const allowNavigation =
+    actionUrlObject !== null &&
+    ["http:", "https:"].includes(actionUrlObject.protocol) &&
+    (isLocal || import.meta.env.VITE_ALLOW_EXTERNAL_LINKS === "true");
 
   const gradient = `linear-gradient(90deg, ${mainColor}, ${secondaryColor})`;
 
@@ -80,12 +95,18 @@ export const LetterTemplate: React.FC<LetterTemplateProps> = ({
 
         <div className="flex justify-center">
           <a
-            href={actionUrlText}
+            href={allowNavigation ? actionUrlObject?.href : undefined}
+            role="link"
+            tabIndex={0}
+            title={allowNavigation ? undefined : "External navigation is disabled in this preview. Clicks are recorded locally."}
             target="_blank"
             rel="noreferrer"
             className="px-6 py-3 rounded-2xl text-lg font-semibold shadow-sm transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
             style={{ backgroundImage: gradient, color: textColor }}
             onClick={onCtaClicked}
+            onKeyDown={(event) => {
+              if (!allowNavigation && event.key === "Enter") onCtaClicked?.();
+            }}
           >
             {actionLabelText}
           </a>

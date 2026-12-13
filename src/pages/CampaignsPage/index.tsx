@@ -1,4 +1,3 @@
-import React from "react";
 import { useCampaignsStore } from "@/zustand/useCampaignsStore";
 import { useGroupsStore } from "@/zustand/useGroupsStore";
 import { Mail, Eye, TrendingUp, Target, BarChart3, Send } from "lucide-react";

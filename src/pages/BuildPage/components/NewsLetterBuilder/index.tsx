@@ -73,6 +73,9 @@ export const NewsLetterBuilder = ({
           )}
         </button>
       </header>
+      <p className="text-sm text-slate-600">
+        Local simulation: Send saves this campaign in your browser. No emails are delivered.
+      </p>
       <div className="w-full h-fit flex gap-4">
         <div className="w-1/2 h-180 bg-white border border-slate-200 rounded-2xl p-4">
           {groups.length ? (

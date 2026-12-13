@@ -5,7 +5,6 @@ import { LetterTemplate } from "@/components/common/LetterTemplate";
 
 const ViewPage = () => {
   const { id } = useParams();
-  console.log(id);
   const { campaigns, updateLinkOpened, updateLinkCtaClicked } =
     useCampaignsStore();
 

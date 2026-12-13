@@ -1,7 +1,6 @@
 import type { ThemeConfigs } from "@/pages/BuildPage/logic/types";
 import type { Group } from "@/zustand";
 import Select from "react-select";
-import { Link } from "react-router-dom";
 
 type Props = {
   title: string;

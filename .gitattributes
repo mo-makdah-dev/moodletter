@@ -1,0 +1,6 @@
+# Consistent source files for Linux and Windows checkouts.
+* text=auto eol=lf
+
+# Preserve upstream legal texts, including their original whitespace.
+public/third-party-notices.txt -whitespace
+third_party/licenses/*.txt -whitespace

@@ -11,7 +11,7 @@ The root MIT license covers project code and original assets that the repository
 
 `public/third-party-notices.txt` is served with development and production output. Keep it beside any distributed build. `docs/DEPENDENCY_LICENSES.md` inventories every locked npm package, including development and optional native-platform packages. Run `npm run notices` after dependency changes or on a new distribution platform to retain the installed packages' complete license and notice texts. The generator uses the documented source-header, parent-project and [upstream supplements](../third_party/licenses/README.md) for packages without root license files, and fails on any unhandled omission.
 
-The inventory includes MIT, ISC, BSD, Apache, Python, Blue Oak, CC BY data and MPL licenses. In particular Lightning CSS is an MPL-2.0 build dependency, not code relicensed under MIT. Its source has not been vendored or modified here. Preserve its notices and follow its original terms if redistributing that tool. Browser binaries and Node.js are provisioned separately; they are not committed or covered by the project license.
+The inventory includes MIT, ISC, BSD, Apache, Python, CC BY data and MPL licenses. In particular Lightning CSS is an MPL-2.0 build dependency, not code relicensed under MIT. Its source has not been vendored or modified here. Preserve its notices and follow its original terms if redistributing that tool. Browser binaries and Node.js are provisioned separately; they are not committed or covered by the project license.
 
 ## Ownership and provenance still requiring human evidence
 

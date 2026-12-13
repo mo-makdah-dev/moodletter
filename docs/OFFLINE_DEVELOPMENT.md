@@ -18,7 +18,7 @@ npm run build
 npm test
 ```
 
-On Linux, provision Chromium's system libraries in the image/setup phase, for example with `npx playwright install --with-deps chromium`. That command may need package-manager privileges and network access. Do not defer browser downloads or system library installation until an offline session. The npm mirror supplies npm packages, **not** Playwright browser binaries. A preinstalled compatible Chromium executable or the matching Playwright browser cache must be staged separately.
+Use Ubuntu 24.04 for the pinned Playwright version and provision Chromium's system libraries in the image/setup phase, for example with `npx playwright install --with-deps chromium`. That command may need package-manager privileges and network access. Do not defer browser downloads or system library installation until an offline session. The npm mirror supplies npm packages, **not** Playwright browser binaries. A preinstalled compatible Chromium executable or the matching Playwright browser cache must be staged separately. Ubuntu 26.04 is not supported by this pinned Playwright release; if the actual session image differs, its browser provisioning needs separate verification.
 
 Use the committed npm lockfile; the old Yarn lockfile was replaced to keep one reproducible dependency resolution. Optional native packages differ across operating systems. Install on the target Linux machine; do not copy Windows `node_modules` to Linux. The npm lock includes Linux native-platform package records.
 

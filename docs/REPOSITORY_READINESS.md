@@ -45,7 +45,7 @@ Baseline `npm install` succeeded using the original Yarn resolution as input to 
 | Notice generation | PASS — full installed-package notices and locked dependency inventory generated locally |
 | Ubuntu / official isolated runner | Ubuntu CI pending; the actual Alignerr session runner is UNVERIFIED |
 
-The first build/lint attempts were started before dependency installation finished and reported missing executables; they were rerun successfully after installation. One clean-install attempt encountered a Windows native-module lock from the task's dev server; that server was stopped before retrying. Failures were not hidden or counted as passes. Browser provisioning downloaded Chromium during preparation; runtime checks themselves do not fetch external dependencies. The GitHub workflow installs dependencies online before testing runtime isolation.
+The first build/lint attempts were started before dependency installation finished and reported missing executables; they were rerun successfully after installation. One clean-install attempt encountered a Windows native-module lock from the task's dev server; that server was stopped before retrying. The first Ubuntu CI attempt passed installation, type checking, lint, audit, notice generation and build, then failed browser provisioning because `ubuntu-latest` resolved to Ubuntu 26.04, unsupported by pinned Playwright 1.58.2. CI now targets supported Ubuntu 24.04; the failed run did not execute browser tests. Failures were not hidden or counted as passes. Browser provisioning downloaded Chromium during preparation; runtime checks themselves do not fetch external dependencies. The GitHub workflow installs dependencies online before testing runtime isolation.
 
 ## Audit coverage and findings
 

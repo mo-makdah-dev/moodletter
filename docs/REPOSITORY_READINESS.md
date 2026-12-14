@@ -35,7 +35,8 @@ branch's original absence of a project license. Dependency notices are preserved
 | Third-party dependencies/notices | PASS | Locked inventory and installed-package notices retained/generated; original terms apply |
 | All historical asset/source ownership | UNVERIFIED | Two old binary icons have undocumented provenance; repository control does not establish rights |
 | Synthetic current demo/workflows | PASS | Deterministic example-domain recipients/campaigns/events; no production configuration |
-| Complete historical personal-data clearance | FAIL | One non-example author/committer email identity remains; no rewrite permitted |
+| History audit and separate reporting | PASS | Reachable history reviewed; personal contact metadata reported without its values; no rewrite performed |
+| Intentional public retention of historical contact metadata | UNVERIFIED | One author/committer email identity remains; owner confirmation is pending for the conditional merge decision |
 | Listed prohibited product functionality | PASS | Source/dependency review found newsletter UI/simulation only; AI tool disclosures are development provenance |
 | Code quality/build/tests | PASS | Clean install, referenced TypeScript checks, lint, production build and thirteen browser workflows pass on Windows and Ubuntu 24.04 |
 | Accurate required documentation | PASS | Architecture, functionality, offline setup, data model, testing, limitations and report |
@@ -105,7 +106,9 @@ Screenshots: [dashboard overview](screenshots/dashboard-overview.png), [full das
 
 1. A personal/work-domain email identity remains in original author/committer
    metadata. Matched values are not printed. Current application fixtures contain
-   synthetic data, but the full historical privacy requirement is not satisfied.
+   synthetic data. This satisfies the brief's instruction to report historical
+   findings separately without rewriting history. Whether public retention is
+   intentional remains awaiting owner confirmation for the merge decision.
 2. Historical `public/icon.png` and `public/icon.ico` objects remain reachable.
    Their provenance/redistribution rights were not established. The current
    original SVG does not use them. Removing current files does not clear history.

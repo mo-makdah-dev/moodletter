@@ -62,6 +62,11 @@ An npm mirror does not provision Playwright browser binaries. An empty npm cache
 
 Working-app captures: [dashboard](docs/screenshots/dashboard.png), [mobile editor](docs/screenshots/builder-mobile.png), [recipient groups](docs/screenshots/recipients-mobile.png), and [campaign preview](docs/screenshots/campaign-preview.png). All contain synthetic data.
 
+The [dashboard overview](docs/screenshots/dashboard-overview.png) shows the local
+seed's actual totals and comparison. Thirteen Chromium regressions cover the
+functional baseline, storage migration/failures, browser history and narrow
+layouts, with off-origin requests blocked and monitored.
+
 - [Architecture, routes and data models](docs/ARCHITECTURE.md)
 - [Current functionality](docs/CURRENT_FUNCTIONALITY.md)
 - [Data models, migration and deterministic seed](docs/DATA_MODEL.md)

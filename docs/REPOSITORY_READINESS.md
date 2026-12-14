@@ -29,7 +29,7 @@ branch's original absence of a project license. Dependency notices are preserved
 | Analytics/comparison | PASS | Shared stored-data metrics and source-labelled event records |
 | Preserve actual technology stack | PASS | React 19, TypeScript 5.8, Vite 7, Tailwind 4, Zustand 5, React Router 7 |
 | Browser persistence | PASS | Original keys retained; version-0 migration, structural checks and failure warnings |
-| Runtime isolation | PASS | Nine Chromium workflows block off-origin traffic; zero attempted egress or uncaught page errors |
+| Runtime isolation | PASS | Thirteen Chromium workflows block off-origin traffic; zero attempted egress or uncaught page errors |
 | Actual target RCS image compatibility | UNVERIFIED | No access to official image; compatible browser/system libraries must be provisioned |
 | Visibility and licensing preservation | PASS | Public visibility unchanged; no project license added to original unlicensed baseline |
 | Third-party dependencies/notices | PASS | Locked inventory and installed-package notices retained/generated; original terms apply |
@@ -37,10 +37,10 @@ branch's original absence of a project license. Dependency notices are preserved
 | Synthetic current demo/workflows | PASS | Deterministic example-domain recipients/campaigns/events; no production configuration |
 | Complete historical personal-data clearance | FAIL | One non-example author/committer email identity remains; no rewrite permitted |
 | Listed prohibited product functionality | PASS | Source/dependency review found newsletter UI/simulation only; AI tool disclosures are development provenance |
-| Code quality/build/tests | PASS | Clean install, referenced TypeScript checks, lint, production build and nine browser workflows pass on Windows |
+| Code quality/build/tests | PASS | Clean install, referenced TypeScript checks, lint, production build and thirteen browser workflows pass on Windows; Linux follow-up recorded below |
 | Accurate required documentation | PASS | Architecture, functionality, offline setup, data model, testing, limitations and report |
 | Genuine future development scope | PASS | Existing architectural/functional limits documented without invented defects or milestone submissions |
-| GitHub branch/commits/PR | UNVERIFIED | Existing draft PR #1; V2 push and Linux CI status will be recorded after execution |
+| GitHub branch/commits/PR | PASS | Existing preparation branch and [draft PR #1](https://github.com/mo-makdah-dev/newsletter-fe/pull/1) retain the original history; current continuation CI status recorded below |
 | Conditional merge | NOT APPLICABLE | Merge condition is unmet while historical privacy and ownership blockers remain |
 | Backend/PostgreSQL/Redis/Docker/GPU/audio/SMTP | NOT APPLICABLE | None required by this application |
 | Official evaluation approval | UNVERIFIED | Must still be obtained through Meridian |
@@ -55,18 +55,18 @@ Executed on Windows with Node 24.11.0 and npm, 2026-12-14:
 | TypeScript | PASS - `npm run check` checks app, tooling and browser tests through project references |
 | Lint | PASS - `npm run lint`, zero warnings/errors |
 | Production build | PASS - `npm run build`, local JS/CSS output |
-| Development startup | PASS - Vite loopback HTML and transformed entry module served successfully |
-| Browser workflows | PASS - 9/9 tests, final run exited successfully in 15.7 seconds |
+| Development startup | PASS - Vite loopback HTML/entry module and rendered editor; all four themes and twelve palette choices exercised with zero egress/page errors |
+| Browser workflows | PASS - final continuation run 13/13 in 31.9 seconds, with normal process exit; the original nine regressions remain in place |
 | Runtime egress/page errors | PASS - every covered browser workflow monitors/blocks off-origin requests; zero attempted egress and uncaught page errors |
 | Refresh and restored persistence | PASS - original regressions plus saved drafts, recipient/group changes, and legacy migration |
 | Storage failure recovery reporting | PASS - corrupt values retained; quota failures visibly remain in memory |
-| Mobile/visual inspection | PASS - 390px builder/recipients overflow checks; desktop dashboard and mobile editor captures inspected |
+| Mobile/visual inspection | PASS - 390/360/320px checks across navigation, recipients, dashboard, editor, details and recipient preview; desktop/mobile captures inspected |
 | Dependency notices | PASS - texts for 265 installed packages plus full lockfile inventory |
 | Online dependency advisory check | PASS - `npm audit --json`, zero known vulnerabilities on review date |
 | Redacted repository audit | PASS for current credential-pattern/contact scan; historical contact and binary-rights limitations remain separately classified |
 | Original-head ancestry / Git integrity | PASS - original head remains ancestor, `git fsck --full` reports no corruption (one harmless dangling empty tree) |
 | Diff formatting | PASS - `git diff --check` |
-| Ubuntu 24.04 CI | UNVERIFIED for this V2 update until its workflow completes |
+| Ubuntu 24.04 CI | FAIL at inherited V2 commit `99be417`: 8/9 passed; recipient-page horizontal overflow at 390px. Corrected continuation awaiting CI execution. |
 | Actual RCS runner | UNVERIFIED - unavailable; no checks counted as executed there |
 
 Failed/interrupted attempts are not counted as passes: the first sandboxed npm
@@ -80,8 +80,22 @@ silently removed or treated as a lint error. Actual target-image provisioning
 and provenance checks needing owner evidence remain blocked/unverified, not
 skipped tests represented as passes.
 
-Preparation uses a separate checkout to preserve unrelated local state.
-Screenshots: [dashboard](screenshots/dashboard.png),
+The continuation fetched and fast-forwarded a clean workspace from `bb393a6` to
+the already-pushed V2 commit `99be417`, preserving that prior work. Review of the
+failed [Linux run](https://github.com/mo-makdah-dev/newsletter-fe/actions/runs/49411713809)
+identified a navigation row that could exceed its available width with Linux
+font metrics. Navigation now wraps; cards and previews shrink/wrap appropriately,
+and mobile action fields stack. No horizontal overflow is hidden to pass tests.
+
+The continuation also corrected browser-history palette restoration, consistent
+Send/preview URL parsing, and assignment of independently edited recipient
+memberships. Four regression tests were added. The URL regression initially
+failed on malformed input, including an incomplete absolute URL inheriting the
+loopback hostname; the resolver was fixed and all thirteen tests then passed.
+Those failed attempts are not represented as passes. No dependencies or original
+historical commits were changed during this continuation.
+
+Screenshots: [dashboard overview](screenshots/dashboard-overview.png), [full dashboard](screenshots/dashboard.png),
 [mobile builder](screenshots/builder-mobile.png),
 [mobile recipients](screenshots/recipients-mobile.png), and
 [campaign preview](screenshots/campaign-preview.png). All show fictional data.

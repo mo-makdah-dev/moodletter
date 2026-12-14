@@ -12,7 +12,7 @@ export default function GroupUsersForm({ isOpen, onClose, group }: Props) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [error, setError] = useState("");
-  const [existingId, setExistingId] = useState("");
+  const [existingEmail, setExistingEmail] = useState("");
   const available = [...new Map(groups.flatMap((item) => item.users).map((user) => [user.email.toLowerCase(), user])).values()]
     .filter((user) => !currentGroup.users.some((member) => member.email.toLowerCase() === user.email.toLowerCase()));
   const clear = () => { setForm({ name: "", email: "" }); setEditingId(null); setError(""); };
@@ -44,12 +44,12 @@ export default function GroupUsersForm({ isOpen, onClose, group }: Props) {
           <div className="flex gap-2"><button className="bg-blue-600 text-white rounded-md px-3 py-2" type="submit">{editingId ? "Save Recipient" : "Add"}</button><button type="button" onClick={clear} className="border rounded-md px-3 py-2">{editingId ? "Cancel Edit" : "Clear"}</button></div>
         </form>
         {available.length > 0 && <div className="flex flex-wrap gap-2">
-          <select aria-label="Existing recipient" className="border rounded-md p-2 min-w-0 max-w-full" value={existingId} onChange={(event) => setExistingId(event.target.value)}>
-            <option value="">Choose an existing recipient</option>{available.map((user) => <option key={user.id} value={user.id}>{user.name} ({user.email})</option>)}
+          <select aria-label="Existing recipient" className="border rounded-md p-2 min-w-0 max-w-full" value={existingEmail} onChange={(event) => setExistingEmail(event.target.value)}>
+            <option value="">Choose an existing recipient</option>{available.map((user) => <option key={user.email.toLowerCase()} value={user.email.toLowerCase()}>{user.name} ({user.email})</option>)}
           </select>
-          <button disabled={!existingId} className="border rounded-md px-3 py-2 disabled:opacity-50" onClick={() => {
-            const user = available.find((item) => item.id === existingId);
-            if (user) { try { addUserToGroup(group.id, { ...user }); setExistingId(""); setError(""); } catch (cause) { setError(cause instanceof Error ? cause.message : "Could not assign recipient."); } }
+          <button disabled={!existingEmail} className="border rounded-md px-3 py-2 disabled:opacity-50" onClick={() => {
+            const user = available.find((item) => item.email.toLowerCase() === existingEmail);
+            if (user) { try { addUserToGroup(group.id, { ...user, id: crypto.randomUUID() }); setExistingEmail(""); setError(""); } catch (cause) { setError(cause instanceof Error ? cause.message : "Could not assign recipient."); } }
           }}>Assign to Group</button>
         </div>}
         <input aria-label="Search group recipients" placeholder="Search this group's recipients" value={query} onChange={(event) => setQuery(event.target.value)} className="w-full border rounded-md p-2" />

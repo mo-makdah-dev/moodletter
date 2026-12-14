@@ -87,17 +87,17 @@ export const CampaignCard = ({ campaign, groups, compared, onCompare }: Props) =
       </div>
       <div className="flex items-start justify-between">
         {/* Left Section */}
-        <div className="flex items-start space-x-4 flex-1">
-          <div className={`p-3 ${typeColor} rounded-lg`}>
+        <div className="flex flex-col sm:flex-row items-start gap-4 flex-1 min-w-0">
+          <div className={`p-3 ${typeColor} rounded-lg shrink-0`}>
             {getCampaignIcon(campaign)}
           </div>
 
-          <div className="flex-1">
-            <h3 className="text-lg font-semibold text-gray-900">
+          <div className="flex-1 min-w-0 w-full">
+            <h3 className="text-lg font-semibold text-gray-900 break-words">
               {campaign.email.title}
             </h3>
 
-            <div className="flex items-center space-x-4 text-sm text-gray-600 mb-3">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-600 mb-3">
               <div className="flex items-center space-x-1">
                 <Calendar className="h-4 w-4" />
                 <span>{formattedDate}</span>
@@ -144,14 +144,14 @@ export const CampaignCard = ({ campaign, groups, compared, onCompare }: Props) =
                       const userName = link.userName ?? getUserName(link.userId, link.groupId);
                       return (
                         <div key={link.id} className="p-3 hover:bg-gray-50">
-                          <div className="flex items-center justify-between mb-2">
-                            <div className="flex items-center space-x-3">
+                          <div className="flex flex-wrap gap-2 items-center justify-between mb-2">
+                            <div className="flex items-center gap-3 min-w-0">
                               <User className="h-4 w-4 text-gray-400" />
-                              <div>
+                              <div className="min-w-0 break-words">
                                 <p className="text-sm font-medium text-gray-900">
                                   {userName}
                                 </p>
-                                <div className="flex items-center space-x-1 text-xs text-gray-500">
+                                <div className="flex items-center gap-1 text-xs text-gray-500 break-all">
                                   <AtSign className="h-3 w-3" />
                                   <span>{link.userEmail}</span>
                                 </div>

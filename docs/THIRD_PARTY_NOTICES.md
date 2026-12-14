@@ -2,6 +2,10 @@
 
 The original default branch has no project license. This V2 preparation preserves that status by removing the earlier unmerged preparation's MIT addition from the proposed tree, rather than adding an open-source license for eligibility. Package metadata is `UNLICENSED`; this grants no new rights and does not relicense dependencies, third-party designs, trademarks or historical assets. Repository control and commit authorship alone do not prove legal ownership.
 
+The earlier preparation commits and their LICENSE files remain in authentic Git
+history. This engineering report describes the current tree and does not assess
+historical licensing rights.
+
 ## Current assets and distribution notices
 
 - `public/icon.svg` is an original geometric envelope created during preparation; no third-party source asset was used for it. No new open-source license is added by this pass.

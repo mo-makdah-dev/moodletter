@@ -105,7 +105,7 @@ test("recipient editing, reserved-domain validation, search, assignment, and gro
   await page.getByLabel("Search recipients and groups").clear();
   await page.getByLabel("Filter recipient group").selectOption("demo-events");
   await page.getByRole("button", { name: "2 users", exact: true }).click();
-  await page.getByLabel("Existing recipient").selectOption("demo-sam");
+  await page.getByLabel("Existing recipient").selectOption({ label: "Sam Fictional (sam.fictional@example.org)" });
   await page.getByRole("button", { name: "Assign to Group" }).click();
   await expect(page.getByText("sam.fictional@example.org", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Close", exact: true }).click();
@@ -171,4 +171,91 @@ test("quota failures never masquerade as successful persistence", async ({ page 
   await expect(page.getByRole("alert").filter({ hasText: "Browser storage is unavailable" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Newsletter Builder" })).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem("campaigns-storage"))).toBeNull();
+});
+
+test("navigation, dashboard and editors fit narrow viewports without hiding page overflow", async ({ page }) => {
+  await seed(page);
+  for (const width of [390, 360, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const route of ["/recipients", "/campaigns", "/?campaign=demo-campaign-3", "/campaigns/demo-campaign-1", "/view/demo-campaign-1-link-1"]) {
+      await page.goto(route);
+      await expect(page.getByRole("heading").first()).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${route} fits at ${width}px`).toBe(true);
+    }
+  }
+});
+
+test("browser history restores the saved campaign palette instead of the previous editor theme", async ({ page }) => {
+  await seed(page);
+  await card(page, "Next edition draft").getByRole("link", { name: "Edit", exact: true }).click();
+  await page.getByRole("link", { name: "Builder", exact: true }).click();
+  await expect(page).toHaveURL("/");
+  if (await page.getByRole("button", { name: "Back to Theme Selection" }).count()) {
+    await page.getByRole("button", { name: "Back to Theme Selection" }).click();
+  }
+  await page.getByRole("button", { name: /Urgent/ }).click();
+  await page.getByLabel("Newsletter Title", { exact: true }).fill("Unsaved urgent example");
+  await page.goBack();
+  await expect(page.getByLabel("Newsletter Title", { exact: true })).toHaveValue("Next edition draft");
+  await expect(page.getByText("Informative", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Save Draft", exact: true }).click();
+  await page.reload();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("campaigns-storage")!).state.campaigns.find((item: { id: string }) => item.id === "demo-campaign-3"));
+  expect(saved.chosenTheme).toBe("informative");
+  expect(saved.theme.mainColor).toBe("#2563EB");
+  await page.goto("/?campaign=nonexistent-example");
+  await expect(page.getByRole("heading", { name: "Campaign Not Found" })).toBeVisible();
+});
+
+test("CTA validation and preview use the same URL normalization", async ({ page }) => {
+  await seed(page);
+  await card(page, "Next edition draft").getByRole("link", { name: "Edit", exact: true }).click();
+  const send = page.getByRole("button", { name: "Send", exact: true });
+  const input = page.getByLabel("Action URL", { exact: true });
+  const cta = page.getByRole("link", { name: "Explore the demo", exact: true });
+  for (const invalid of ["not a valid url", "https://", "mailto:reader@example.com", "https://demo:example@example.com"]) {
+    await input.fill(invalid);
+    await expect(send).toBeDisabled();
+    await expect(cta).not.toHaveAttribute("href");
+  }
+  await input.fill("example.com/community");
+  await expect(send).toBeEnabled();
+  await expect(cta).not.toHaveAttribute("href");
+  await input.fill("/campaigns");
+  await expect(send).toBeEnabled();
+  await expect(cta).toHaveAttribute("href", "http://127.0.0.1:4173/campaigns");
+  await page.getByRole("button", { name: "Save Draft", exact: true }).click();
+  await page.reload();
+  await card(page, "Next edition draft").getByRole("link", { name: "Details & Preview" }).click();
+  await expect(page.getByRole("link", { name: "Explore the demo", exact: true })).toHaveAttribute("href", "http://127.0.0.1:4173/campaigns");
+});
+
+test("independently edited memberships can be assigned and removed without selecting the wrong email", async ({ page }) => {
+  await seed(page);
+  await page.goto("/recipients");
+  await page.getByLabel("Filter recipient group").selectOption("demo-readers");
+  await page.getByRole("button", { name: "3 users", exact: true }).click();
+  await page.getByRole("button", { name: "Edit Alex Example", exact: true }).click();
+  await page.getByLabel("Recipient Email").fill("alex.updated@example.com");
+  await page.getByRole("button", { name: "Save Recipient" }).click();
+  await page.getByRole("button", { name: "Close", exact: true }).click();
+  await page.getByRole("button", { name: "Add Group", exact: true }).click();
+  await page.getByLabel("Group Name", { exact: true }).fill("Demo Archive");
+  await page.getByRole("button", { name: "Create Group", exact: true }).click();
+  await page.getByLabel("Filter recipient group").selectOption({ label: "Demo Archive" });
+  await page.getByRole("button", { name: "0 users", exact: true }).click();
+  await page.getByLabel("Existing recipient").selectOption({ label: "Alex Example (alex@example.com)" });
+  await page.getByRole("button", { name: "Assign to Group" }).click();
+  await expect(page.getByText("alex@example.com", { exact: true })).toBeVisible();
+  await page.getByLabel("Existing recipient").selectOption({ label: "Alex Example (alex.updated@example.com)" });
+  await page.getByRole("button", { name: "Assign to Group" }).click();
+  await expect(page.getByText("alex.updated@example.com", { exact: true })).toBeVisible();
+  await page.getByRole("listitem").filter({ hasText: "alex@example.com" }).getByRole("button", { name: "Remove Alex Example" }).click();
+  await expect(page.getByText("alex@example.com", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("alex.updated@example.com", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Close", exact: true }).click();
+  await page.reload();
+  await page.getByLabel("Filter recipient group").selectOption({ label: "Demo Archive" });
+  await page.getByRole("button", { name: "1 user", exact: true }).click();
+  await expect(page.getByText("alex.updated@example.com", { exact: true })).toBeVisible();
 });

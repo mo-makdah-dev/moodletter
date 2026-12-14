@@ -18,6 +18,13 @@ Theme names and the four original palettes are configured in
 are not stored as JSON. Campaign IDs, link IDs, and non-seed event IDs are
 generated locally with UUIDs.
 
+Recipient records are group-scoped memberships. When assigning an existing
+recipient, the selected email address identifies which details to copy and a
+new membership ID is generated. Editing a copy in one group does not rename a
+different membership; both addresses can be assigned independently even when
+their original records shared an ID. Existing stored IDs and campaign snapshots
+are preserved.
+
 ## Campaign lifecycle
 
 - `draft`: editable composition and selected group IDs; no delivery links or events.

@@ -31,6 +31,12 @@ work. Back/theme switching and Reset operate on unsaved editing state; there is
 no autosave or unsaved-change prompt. A saved draft restores content, color,
 theme and group selections.
 
+Browser back/forward navigation restores the selected saved campaign's editor
+and palette. An unknown campaign ID shows a missing-campaign page. Send and the
+live preview share URL normalization: hostnames become HTTPS targets and local
+paths stay local. Malformed/incomplete URLs and URLs with credentials cannot be
+sent; incomplete drafts can still be saved.
+
 There is no advanced visual editor or template designer. Existing templates
 are theme configurations, not server-managed template records. Empty groups
 do not prevent composition or draft saving; recipients are required to send.

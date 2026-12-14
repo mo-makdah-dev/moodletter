@@ -33,7 +33,7 @@ a draft with no engagement so a new version can be simulated separately.
 
 `useGroupsStore` retains groups with embedded member records. Membership is
 scoped to a group; selecting an existing member copies its identity into that
-group. Email addresses are normalized, duplicates within a group are rejected,
+group with a new membership ID. Email addresses are normalized, duplicates within a group are rejected,
 and delivery deduplicates addresses across selected groups. Recipient names
 and emails are snapshotted for sent simulations.
 
@@ -62,6 +62,12 @@ Assets, fonts and dependencies are local. No automatic remote requests,
 tracking pixels, APIs, SMTP, or hosted authentication exist. External CTA
 navigation is disabled by default. Explicit connected-mode opt-in remains
 available; leave it disabled for isolated sessions.
+
+CTA validation and rendering use the same URL resolver. Root-relative paths and
+fragments stay local; hostnames without a scheme normalize to HTTPS. Incomplete
+absolute URLs, unescaped whitespace, non-HTTP(S) schemes and embedded credentials
+are rejected. Changing the campaign query ID remounts its editor state so browser
+history cannot carry a different campaign's palette into a saved draft.
 
 ## Folder structure
 

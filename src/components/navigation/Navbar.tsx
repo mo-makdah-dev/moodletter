@@ -18,7 +18,7 @@ export const Navbar = () => {
         <Mail className="w-8 h-8" />
         <span className="text-2xl">MoodLetter</span>
       </button>
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2 max-w-full">
         <NavButton to="builder" />
         <NavButton to="recipients" />
         <NavButton to="campaigns" />

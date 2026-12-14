@@ -37,7 +37,7 @@ branch's original absence of a project license. Dependency notices are preserved
 | Synthetic current demo/workflows | PASS | Deterministic example-domain recipients/campaigns/events; no production configuration |
 | Complete historical personal-data clearance | FAIL | One non-example author/committer email identity remains; no rewrite permitted |
 | Listed prohibited product functionality | PASS | Source/dependency review found newsletter UI/simulation only; AI tool disclosures are development provenance |
-| Code quality/build/tests | PASS | Clean install, referenced TypeScript checks, lint, production build and thirteen browser workflows pass on Windows; Linux follow-up recorded below |
+| Code quality/build/tests | PASS | Clean install, referenced TypeScript checks, lint, production build and thirteen browser workflows pass on Windows and Ubuntu 24.04 |
 | Accurate required documentation | PASS | Architecture, functionality, offline setup, data model, testing, limitations and report |
 | Genuine future development scope | PASS | Existing architectural/functional limits documented without invented defects or milestone submissions |
 | GitHub branch/commits/PR | PASS | Existing preparation branch and [draft PR #1](https://github.com/mo-makdah-dev/newsletter-fe/pull/1) retain the original history; current continuation CI status recorded below |
@@ -47,7 +47,8 @@ branch's original absence of a project license. Dependency notices are preserved
 
 ## Verification ledger
 
-Executed on Windows with Node 24.11.0 and npm, 2026-12-14:
+Executed on Windows and provisioned Ubuntu 24.04 CI with Node 24.11.0 and npm,
+2026-12-14. Screenshots and manual theme checks were performed on Windows:
 
 | Check | Result |
 | --- | --- |
@@ -66,7 +67,7 @@ Executed on Windows with Node 24.11.0 and npm, 2026-12-14:
 | Redacted repository audit | PASS for current credential-pattern/contact scan; historical contact and binary-rights limitations remain separately classified |
 | Original-head ancestry / Git integrity | PASS - original head remains ancestor, `git fsck --full` reports no corruption (one harmless dangling empty tree) |
 | Diff formatting | PASS - `git diff --check` |
-| Ubuntu 24.04 CI | FAIL at inherited V2 commit `99be417`: 8/9 passed; recipient-page horizontal overflow at 390px. Corrected continuation awaiting CI execution. |
+| Ubuntu 24.04 CI | PASS - all steps including 13/13 tests in the [push run](https://github.com/mo-makdah-dev/newsletter-fe/actions/runs/49417050710) and [PR run](https://github.com/mo-makdah-dev/newsletter-fe/actions/runs/49417059108) for implementation commit `48ab49219e72c0f02c336ba14b1229d65a2d2f3b` |
 | Actual RCS runner | UNVERIFIED - unavailable; no checks counted as executed there |
 
 Failed/interrupted attempts are not counted as passes: the first sandboxed npm
@@ -108,14 +109,17 @@ Screenshots: [dashboard overview](screenshots/dashboard-overview.png), [full das
 2. Historical `public/icon.png` and `public/icon.ico` objects remain reachable.
    Their provenance/redistribution rights were not established. The current
    original SVG does not use them. Removing current files does not clear history.
-3. Source/asset ownership and possible employer/client obligations cannot be
-   certified from account ownership or commit metadata. No such rights are
-   fabricated. No prohibited product functionality was found to report as a
-   separate eligibility blocker.
+3. Account ownership and commit metadata were not treated as proof of rights in
+   historical assets. No actual employer/client ownership claim or prohibited
+   product functionality was found in the reviewed source. This is not an
+   independent legal-title investigation.
 4. The official isolated image and acceptance decision are unavailable. A
    provisioned Ubuntu 24.04 verification environment is evidence of compatibility,
    not proof that the actual RCS image has the necessary browser libraries.
 
-These concerns keep the PR unmerged under the user's conditional merge rule.
+Historical asset rights and intentional retention of public contact metadata
+remain awaiting owner confirmation under the user's conditional merge rule.
+The actual-runner verification limit is documented separately; no current
+compatibility failure remains in Windows or Ubuntu 24.04 checks.
 No history rewrite, visibility change or unrelated branch deletion is performed.
 No Alignerr questionnaire, personal motivation or milestone submission is written.

@@ -1,6 +1,7 @@
 import type { LetterTheme } from "@/pages/BuildPage/logic/types";
 import { AlertTriangle, GaugeIcon, Globe, PartyPopper } from "lucide-react";
 import React from "react";
+import { resolveActionUrl } from "@/utils/validation";
 
 export interface LetterTemplateProps {
   mainColor: string;
@@ -29,22 +30,12 @@ export const LetterTemplate: React.FC<LetterTemplateProps> = ({
   const contentText = content || "Your newsletter content will appear here...";
   const actionLabelText = actionLabel || "Call to Action Button";
 
-  // Ensure the URL is treated as absolute
-  const getAbsoluteUrl = (url: string) => {
-    if (!url) return "/";
-    // If it already has a protocol, use as-is
-    if (url.startsWith("http://") || url.startsWith("https://")) {
-      return url;
-    }
-    // If it looks like a domain (contains dots), add https://
-    if (url.includes(".")) {
-      return `https://${url}`;
-    }
-    // For simple strings like "x", treat as a domain and add https://
-    return `https://${url}`;
-  };
-
-  const actionUrlText = getAbsoluteUrl(actionUrl);
+  const actionUrlObject = resolveActionUrl(actionUrl);
+  const isLocal = actionUrlObject?.origin === window.location.origin;
+  const allowNavigation =
+    actionUrlObject !== null &&
+    ["http:", "https:"].includes(actionUrlObject.protocol) &&
+    (isLocal || import.meta.env.VITE_ALLOW_EXTERNAL_LINKS === "true");
 
   const gradient = `linear-gradient(90deg, ${mainColor}, ${secondaryColor})`;
 
@@ -58,15 +49,15 @@ export const LetterTemplate: React.FC<LetterTemplateProps> = ({
 
   return (
     <div className="w-full h-full flex items-start justify-center bg-white">
-      <div className="w-full flex flex-col gap-8 p-4">
+      <div className="w-full min-w-0 flex flex-col gap-8 p-2 sm:p-4">
         <div
-          className="rounded-t-2xl p-8 flex items-center justify-center text-center"
+          className="rounded-t-2xl p-4 sm:p-8 flex items-center justify-center text-center"
           style={{ background: gradient }}
         >
-          <div className="flex items-center gap-4">
-            <div style={{ color: textColor }}>{getIconFromTheme(theme)}</div>
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="shrink-0" style={{ color: textColor }}>{getIconFromTheme(theme)}</div>
             <h1
-              className="text-3xl font-bold bg-clip-text text-transparent"
+              className="text-2xl sm:text-3xl font-bold bg-clip-text text-transparent min-w-0 break-words"
               style={{ backgroundImage: gradient, color: textColor }}
             >
               {titleText}
@@ -74,18 +65,24 @@ export const LetterTemplate: React.FC<LetterTemplateProps> = ({
           </div>
         </div>
 
-        <div className="text-gray-500 italic text-lg text-center px-2">
+        <div className="text-gray-500 italic text-lg text-center px-2 whitespace-pre-wrap break-words">
           {contentText}
         </div>
 
         <div className="flex justify-center">
           <a
-            href={actionUrlText}
+            href={allowNavigation ? actionUrlObject?.href : undefined}
+            role="link"
+            tabIndex={0}
+            title={allowNavigation ? undefined : actionUrlObject ? "External navigation is disabled in this preview. Clicks are recorded locally." : "Enter a valid HTTP(S) or local action URL."}
             target="_blank"
             rel="noreferrer"
-            className="px-6 py-3 rounded-2xl text-lg font-semibold shadow-sm transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
+            className="max-w-full break-words text-center px-6 py-3 rounded-2xl text-lg font-semibold shadow-sm transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
             style={{ backgroundImage: gradient, color: textColor }}
             onClick={onCtaClicked}
+            onKeyDown={(event) => {
+              if (!allowNavigation && event.key === "Enter") onCtaClicked?.();
+            }}
           >
             {actionLabelText}
           </a>

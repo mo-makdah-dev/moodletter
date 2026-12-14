@@ -20,15 +20,15 @@ export default function GroupCard({
     >
       <div className="p-6">
         <div className="flex items-start justify-between mb-4">
-          <div className="flex-1">
-            <h3 className="text-lg font-semibold text-gray-900 mb-1">
+          <div className="flex-1 min-w-0">
+            <h3 className="text-lg font-semibold text-gray-900 mb-1 break-words">
               {group.name}
             </h3>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-gray-600 break-words">
               {group.description || "No description"}
             </p>
           </div>
-          <div className="flex items-center gap-1 ml-4">
+          <div className="flex items-center gap-1 ml-4 shrink-0">
             <button
               onClick={() => handleEditGroup(group)}
               className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-colors"
@@ -47,7 +47,8 @@ export default function GroupCard({
         </div>
 
         {/* User Count */}
-        <div
+        <button
+          type="button"
           className="flex items-center gap-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer w-fit p-2 rounded-md"
           onClick={() => handleEditUsers(group)}
         >
@@ -58,7 +59,7 @@ export default function GroupCard({
             </span>
           </div>
           <Edit size={14} />
-        </div>
+        </button>
       </div>
     </div>
   );

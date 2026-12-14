@@ -1,6 +1,6 @@
 import React from "react";
 import { MousePointer, TrendingUp, Mail } from "lucide-react";
-import { getTopLeads, type TopLead } from "@/utils/topLeads";
+import { getTopLeads } from "@/utils/topLeads";
 import type { Campaign } from "@/zustand/types";
 
 interface TopLeadsProps {

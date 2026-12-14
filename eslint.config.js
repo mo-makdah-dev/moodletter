@@ -6,10 +6,9 @@ import tseslint from "typescript-eslint";
 import { globalIgnores } from "eslint/config";
 
 export default tseslint.config([
-  globalIgnores(["dist"]),
+  globalIgnores(["dist", ".verification", "playwright-report", "test-results"]),
   {
-    files: ["**/*.{ts,tsx}"],
-    ignores: ["vite.config.ts"],
+    files: ["src/**/*.{ts,tsx}"],
     extends: [
       js.configs.recommended,
       tseslint.configs.recommended,
@@ -35,7 +34,7 @@ export default tseslint.config([
     },
   },
   {
-    files: ["vite.config.ts"],
+    files: ["vite.config.ts", "playwright.config.ts", "tests/**/*.ts"],
     extends: [js.configs.recommended, tseslint.configs.recommended],
     languageOptions: {
       ecmaVersion: 2020,
@@ -44,5 +43,10 @@ export default tseslint.config([
         project: "./tsconfig.node.json",
       },
     },
+  },
+  {
+    files: ["scripts/**/*.mjs"],
+    extends: [js.configs.recommended],
+    languageOptions: { globals: globals.node },
   },
 ]);

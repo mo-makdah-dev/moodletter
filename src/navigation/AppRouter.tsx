@@ -5,6 +5,7 @@ import ViewPage from "@/pages/ViewPage";
 import NotFound from "@/pages/NotFound";
 import { Layout } from "@/components/navigation/Layout";
 import BuildPage from "@/pages/BuildPage";
+import CampaignDetailsPage from "@/pages/CampaignDetailsPage";
 
 export const AppRouter = () => {
   return (
@@ -34,6 +35,7 @@ export const AppRouter = () => {
             </Layout>
           }
         />
+        <Route path="/campaigns/:id" element={<Layout><CampaignDetailsPage /></Layout>} />
         <Route path="/view/:id" element={<ViewPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

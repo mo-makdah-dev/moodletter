@@ -1,139 +1,106 @@
-# Newsletter Management Application
+# MoodLetter — Newsletter Management
 
-A modern React-based newsletter platform for creating, managing, and tracking email campaigns with comprehensive analytics and recipient management.
+An existing React/TypeScript application for composing themed newsletters, managing recipient groups and exploring simulated campaign engagement. All application data stays in this browser's localStorage. **Send saves a local campaign; it does not deliver email.**
 
-🌐 **Live Demo**: [https://newsletter-fe-six.vercel.app/](https://newsletter-fe-six.vercel.app/)
+## Local quick start
 
-## 🚀 Quick Start
+Use Node.js 24.11.0 (`.nvmrc`) and npm. Install dependencies through the available npm registry/mirror during environment setup:
 
-```bash
-# Install dependencies
-yarn install
-
-# Start development server
-yarn dev
-
-# Build for production
-yarn build
+```sh
+npm ci --no-audit --no-fund
+npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-## 🛠️ Tech Stack
+Open `http://127.0.0.1:5173`. No accounts, credentials, backend, Docker, PostgreSQL or Redis are needed. Open Campaigns and choose **Load synthetic demo** for deterministic fictional campaigns, recipients, groups and engagement. Existing browser data requires confirmation before replacement. An empty profile can also be used with synthetic recipients such as `Alex Example <alex@example.com>`.
 
-- **React 19.1.1** + **TypeScript 5.8.3** - Modern frontend framework
-- **Vite 7.1.2** - Fast build tool and dev server
-- **Tailwind CSS 4.1.12** - Utility-first styling
-- **Zustand 5.0.8** - Lightweight state management
-- **React Router DOM 7.8.2** - Client-side routing
+## Existing workflows
 
-## 📋 Application Workflow
+- **Builder `/`:** four themes, three color variants each, existing plain-text editor, live preview, group selection, draft save/reopen/edit and simulated send.
+- **Recipients `/recipients`:** group and member CRUD, existing-recipient assignment, search/filter and reserved example-domain validation.
+- **Campaigns `/campaigns`:** data-derived dashboard, status filters/search, edit/duplicate/delete, comparison and explicitly simulated statistics.
+- **Campaign details `/campaigns/:id`:** content preview and source-labelled synthetic engagement log.
+- **Recipient preview `/view/:id`:** display a campaign by recipient-link ID and record local opened/clicked flags.
 
-### 1. Newsletter Creation (`/`)
+Groups, saved drafts and campaigns persist across reloads in the same browser and origin. Save Draft before leaving the editor; unsaved fields are not autosaved. Version-0 campaigns migrate without deleting original records. Storage failures produce visible warnings. Preview links are not shared server records. There is no real email delivery, rich-text editor, CSV import/export, authentication or remote analytics.
 
-- **Theme Selection**: Choose from predefined themes with color-customized templates
-- **Content Building**: Create newsletter content with rich text editing
-- **Recipient Targeting**: Select recipient groups for campaign distribution
+## Stack and structure
 
-### 2. Recipient Management (`/recipients`)
+React 19, TypeScript 5.8, Vite 7, Tailwind CSS 4, Zustand 5, React Router 7, React Modal, React Select and Lucide icons. Exact versions are in `package-lock.json`. The original application structure and Git history are preserved.
 
-- **Group Organization**: Create and manage recipient groups
-- **User Management**: Add, edit, and remove users within groups
-- **Bulk Operations**: Import/export user data for efficient management
-
-### 3. Campaign Analytics (`/campaigns`)
-
-- **Performance Tracking**: Monitor open rates and click-through rates
-- **Top Leads Analysis**: Identify most engaged recipients
-- **Campaign Comparison**: Compare performance across different campaigns
-
-### 4. Campaign Preview (`/view/:id`)
-
-- **Email Preview**: View final newsletter before sending
-- **Link Tracking**: Preview tracking links and analytics setup
-
-## 💾 Memory Management
-
-The application uses **Zustand with persistence** for efficient state management:
-
-### Campaigns Store (`campaigns-storage`)
-
-- **Campaign Data**: Stores complete campaign information including themes, content, and recipient links
-- **User Link Tracking**: Maintains individual user interaction data (opens, clicks)
-- **Analytics State**: Tracks real-time engagement metrics per campaign
-
-### Groups Store (`groups-storage`)
-
-- **Recipient Groups**: Manages organized collections of users
-- **User Profiles**: Stores user contact information and metadata
-- **Group Relationships**: Maintains user-group associations
-
-**Persistence Strategy**: Both stores automatically persist to `localStorage`, ensuring data survives browser sessions and page refreshes.
-
-## 📊 Analytics System
-
-### Core Metrics
-
-- **Open Rate**: Percentage of recipients who opened the email
-- **Click Rate**: Percentage of opens that resulted in CTA clicks
-- **Engagement Score**: Combined metric based on opens and clicks
-
-### Top Leads Algorithm
-
-The system aggregates user engagement across all campaigns:
-
-1. **Data Aggregation**: Combines interaction data from multiple campaigns per user
-2. **Click Rate Calculation**: `(totalClicks / totalOpens) * 100`
-3. **Ranking**: Sorts users by total clicks to identify most engaged recipients
-4. **Performance Insights**: Provides actionable data for targeting future campaigns
-
-### Real-time Tracking
-
-- **Link-based Analytics**: Each recipient receives unique tracking links
-- **Event Capture**: Automatically tracks email opens and CTA clicks
-- **Immediate Updates**: Analytics update in real-time as users interact with emails
-
-## 🏗️ Project Structure
-
-```
-src/
-├── pages/               # Main application views
-│   ├── BuildPage/       # Newsletter creation interface
-│   ├── CampaignsPage/   # Analytics and campaign management
-│   ├── RecipientsPage/  # User and group management
-│   └── ViewPage/        # Campaign preview
-├── zustand/            # State management stores
-├── components/         # Reusable UI components
-└── utils/              # Analytics and utility functions
+```text
+src/pages/          Builder, recipient management, campaigns and previews
+src/components/     Shared templates, navigation and UI
+src/zustand/        Types, actions and persisted browser stores
+src/utils/          Date and lead aggregation helpers
+public/             Local favicon and required third-party notices
+tests/              Synthetic Playwright workflow checks
+scripts/            Redacted history audit and attribution generation
+docs/               Architecture, actual behavior, setup and readiness report
 ```
 
-## 🔧 Available Scripts
+## Build and verification
 
-- `yarn dev` - Development server
-- `yarn build` - Production build
-- `yarn preview` - Preview production build
-- `yarn lint` - Code linting
+```sh
+npm run check
+npm run lint
+npm run notices
+npm run build
+npx playwright install chromium
+npm test
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+```
 
-## 🤖 AI Development Tools
+The browser install belongs to the provisioning phase. On Linux, preinstall Chromium system libraries (`npx playwright install --with-deps chromium` where authorized). `npm test` requires a build and starts its own production preview at port 4173. `npm run audit:repository` performs a redacted heuristic scan of tracked files and reachable Git history. The Ubuntu GitHub workflow runs installation, checks, production build and browser tests.
+
+## Offline operation
+
+Once dependencies and a compatible local browser are provisioned, runtime needs only the local server. Assets and styles are local; system fonts and bundled icons require no CDN. No external APIs or production services are used. External CTA navigation is disabled by default while local click tracking remains functional. The optional `VITE_ALLOW_EXTERNAL_LINKS=true` setting restores connected navigation after a restart/rebuild. No environment file is required; see `.env.example`.
+
+An npm mirror does not provision Playwright browser binaries. An empty npm cache cannot install packages completely offline. There is no service worker: keep the loopback server running. See [offline setup](docs/OFFLINE_DEVELOPMENT.md) for the exact boundary and commands.
+
+## Documentation
+
+Working-app captures: [dashboard](docs/screenshots/dashboard.png), [mobile editor](docs/screenshots/builder-mobile.png), [recipient groups](docs/screenshots/recipients-mobile.png), and [campaign preview](docs/screenshots/campaign-preview.png). All contain synthetic data.
+
+The [dashboard overview](docs/screenshots/dashboard-overview.png) shows the local
+seed's actual totals and comparison. Thirteen Chromium regressions cover the
+functional baseline, storage migration/failures, browser history and narrow
+layouts, with off-origin requests blocked and monitored.
+
+- [Architecture, routes and data models](docs/ARCHITECTURE.md)
+- [Current functionality](docs/CURRENT_FUNCTIONALITY.md)
+- [Data models, migration and deterministic seed](docs/DATA_MODEL.md)
+- [Testing commands and workflow coverage](docs/TESTING.md)
+- [Local/offline development and verification](docs/OFFLINE_DEVELOPMENT.md)
+- [Known limitations and incomplete capabilities](docs/KNOWN_LIMITATIONS.md)
+- [Repository readiness and unresolved concerns](docs/REPOSITORY_READINESS.md)
+- [Licensing and asset provenance](docs/THIRD_PARTY_NOTICES.md)
+- [Locked dependency license inventory](docs/DEPENDENCY_LICENSES.md)
+
+## License and provenance
+
+The original default branch has no project license, and this preparation preserves that status. The earlier unmerged preparation's MIT addition is removed from the proposed tree; no open-source license is added solely for evaluation eligibility. Package metadata is marked `UNLICENSED`, which does not grant redistribution rights or change dependency licenses. Dependencies retain their original licenses; keep [third-party notices](public/third-party-notices.txt) beside distributed builds. The app serves these notices locally at `/third-party-notices.txt`.
+
+Historical commit metadata contains a personal/work contact identity, and historical binary icons have undocumented provenance. Those concerns remain in the readiness report because this preparation does not rewrite history, fabricate ownership evidence or assert official Alignerr approval. The original public repository and development history remain available at [mo-makdah-dev/newsletter-fe](https://github.com/mo-makdah-dev/newsletter-fe).
+
+## AI development tools — original disclosure retained
 
 This project was developed using a combination of AI-powered tools, each serving specific roles in the development process:
 
-### **Lovable.dev**
+### Lovable.dev
 
 Used as my main designer - gave me the initial design inspiration and UI/UX examples to work with. Basically set the visual direction for the whole project.
 
-### **GitHub Copilot**
+### GitHub Copilot
 
 Helped with utility functions and auto-completion to speed up development. Made coding much faster with its suggestions.
 
-### **GPT (ChatGPT)**
+### GPT (ChatGPT)
 
 Used for color selection, theme ideas, and generating sample data. Also helped with technical questions and design decisions when I got stuck.
 
-### **Cursor**
+### Cursor
 
 Handled folder organization and code refactoring. Also helped with initial HTML/CSS structures through the development process.
 
-This targeted approach maximized the strengths of each AI tool while maintaining development efficiency and code quality.
-
----
-
-Built with modern React and TypeScript for scalable newsletter management.
+The repository preparation was assisted by OpenAI Codex. These are development-tool disclosures; the application itself contains no AI development, inference, training or evaluation functionality.

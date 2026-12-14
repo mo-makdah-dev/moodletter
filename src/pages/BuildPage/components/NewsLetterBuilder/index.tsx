@@ -6,7 +6,6 @@ import { NewsLetterBuilderForm } from "./NewsLetterBuilderForm";
 import { useGroupsStore } from "@/zustand";
 import { SendIcon, ArrowLeft } from "lucide-react";
 import { ClipLoader } from "react-spinners";
-import { Link } from "react-router-dom";
 
 type Props = {
   selectedTheme: ThemeConfigs;
@@ -32,7 +31,8 @@ export const NewsLetterBuilder = ({
     selectedColorIndex,
     selectedGroups,
     setGroups,
-  } = useNewsLetterBuilder();
+    saveDraft, editingSimulated, error,
+  } = useNewsLetterBuilder(selectedTheme);
 
   const mainColor = selectedTheme.colors[selectedColorIndex];
   const secondaryColor = selectedTheme.secondaryColors[selectedColorIndex];
@@ -49,15 +49,19 @@ export const NewsLetterBuilder = ({
         <ArrowLeft size={16} />
         <span>Back to Theme Selection</span>
       </button>
-      <header className="flex items-center justify-between w-full">
+      <header className="flex flex-wrap gap-4 items-center justify-between w-full">
         <div className="flex items-center gap-4">
           <h1 className="text-2xl font-bold">Newsletter Builder</h1>
           <Pill label={selectedTheme.title} color={selectedTheme.mainColor} />
         </div>
-        <button
+        <div className="flex gap-3">
+        <button className="rounded-lg border px-4 py-2" onClick={saveDraft} disabled={!title.trim()}>
+          {editingSimulated ? "Save Changes" : "Save Draft"}
+        </button>
+        {!editingSimulated && <button
           className="rounded-lg text-slate-700 px-4 py-2 flex items-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-default"
           style={{ background: gradient }}
-          onClick={() => sendNewsLetter(selectedTheme)}
+          onClick={sendNewsLetter}
           disabled={disabled}
         >
           {isSending ? (
@@ -71,11 +75,16 @@ export const NewsLetterBuilder = ({
               <SendIcon className="w-4 h-4" style={{ color: textColor }} />
             </>
           )}
-        </button>
+        </button>}
+        </div>
       </header>
-      <div className="w-full h-fit flex gap-4">
-        <div className="w-1/2 h-180 bg-white border border-slate-200 rounded-2xl p-4">
-          {groups.length ? (
+      <p className="text-sm text-slate-600">
+        Local simulation: Send saves this campaign in your browser. No emails are delivered.
+      </p>
+      {editingSimulated && <p>Editing simulated content preserves its original audience and engagement. Duplicate it to send a new version.</p>}
+      {error && <p role="alert" className="text-red-700">{error}</p>}
+      <div className="w-full grid grid-cols-1 xl:grid-cols-2 gap-4">
+        <div className="min-w-0 bg-white border border-slate-200 rounded-2xl p-4">
             <NewsLetterBuilderForm
               title={title}
               content={content}
@@ -86,40 +95,14 @@ export const NewsLetterBuilder = ({
               setColorIndex={setColorIndex}
               selectedColorIndex={selectedColorIndex}
               resetForm={resetForm}
-              isSending={isSending}
+              isSending={isSending || editingSimulated}
               selectedGroups={selectedGroups}
               setSelectedGroups={setGroups}
               availableGroups={groups}
             />
-          ) : (
-            <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-6 text-center">
-              <p className="text-slate-600 mb-3">
-                No groups available. Create a group to send newsletters to your
-                recipients.
-              </p>
-              <Link
-                to="/recipients"
-                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
-              >
-                <svg
-                  className="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 4v16m8-8H4"
-                  />
-                </svg>
-                Create Group
-              </Link>
-            </div>
-          )}
+          {!groups.length && <p className="mt-4 text-sm">Save a draft now; create recipient groups on the Recipients page before simulating delivery.</p>}
         </div>
-        <div className="w-1/2 h-180 bg-white border border-slate-200 rounded-2xl p-4">
+        <div className="min-w-0 bg-white border border-slate-200 rounded-2xl p-4">
           <p className="text-lg font-semibold mb-4">Live Preview</p>
           <div className="w-full h-[90%] bg-white border border-slate-200 rounded-2xl p-4">
             <LetterTemplate

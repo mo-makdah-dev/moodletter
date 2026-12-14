@@ -1,6 +1,7 @@
 import { formatDateToDisplay } from "@/utils/dates";
 import type { Campaign, Group } from "@/zustand";
 import { Link } from "react-router-dom";
+import { useCampaignsStore } from "@/zustand";
 import {
   Mail,
   Users,
@@ -18,9 +19,12 @@ import {
 type Props = {
   campaign: Campaign;
   groups: Group[];
+  compared: boolean;
+  onCompare: () => void;
 };
 
-export const CampaignCard = ({ campaign, groups }: Props) => {
+export const CampaignCard = ({ campaign, groups, compared, onCompare }: Props) => {
+  const { deleteCampaign, duplicateCampaign } = useCampaignsStore();
   // Helper function to get user name by ID
   const getUserName = (userId: string, groupId: string): string => {
     const group = groups.find((g) => g.id === groupId);
@@ -71,7 +75,16 @@ export const CampaignCard = ({ campaign, groups }: Props) => {
     <div
       key={campaign.id}
       className="bg-white rounded-lg p-4 shadow-sm border border-gray-200"
+      aria-label={`Campaign ${campaign.email.title}`}
     >
+      <div className="flex flex-wrap items-center gap-3 mb-4 text-sm">
+        <span className="rounded-full bg-slate-100 px-3 py-1 font-semibold">{campaign.status === "draft" ? "Draft" : "Simulated"}</span>
+        <Link className="text-blue-700" to={`/?campaign=${campaign.id}`}>Edit</Link>
+        <Link className="text-blue-700" to={`/campaigns/${campaign.id}`}>Details &amp; Preview</Link>
+        <button onClick={() => duplicateCampaign(campaign.id)} className="text-blue-700">Duplicate</button>
+        <button onClick={() => { if (window.confirm("Delete this campaign and its local engagement?")) deleteCampaign(campaign.id); }} className="text-red-700">Delete</button>
+        <label className="flex gap-2 items-center"><input type="checkbox" checked={compared} onChange={onCompare} />Compare</label>
+      </div>
       <div className="flex items-start justify-between">
         {/* Left Section */}
         <div className="flex items-start space-x-4 flex-1">
@@ -128,7 +141,7 @@ export const CampaignCard = ({ campaign, groups }: Props) => {
                 ) : (
                   <div className="divide-y">
                     {campaign.links.map((link) => {
-                      const userName = getUserName(link.userId, link.groupId);
+                      const userName = link.userName ?? getUserName(link.userId, link.groupId);
                       return (
                         <div key={link.id} className="p-3 hover:bg-gray-50">
                           <div className="flex items-center justify-between mb-2">

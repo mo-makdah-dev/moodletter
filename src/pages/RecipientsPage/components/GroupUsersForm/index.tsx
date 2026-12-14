@@ -1,185 +1,70 @@
-import React, { useState } from "react";
+import { useState, type FormEvent } from "react";
 import Modal from "react-modal";
-import { X, Plus, Trash2 } from "lucide-react";
-import { useGroupsStore } from "../../../../zustand/useGroupsStore";
-import type { Group, User } from "../../../../zustand/types";
+import { X, Trash2, Edit } from "lucide-react";
+import { useGroupsStore } from "@/zustand/useGroupsStore";
+import type { Group, User } from "@/zustand/types";
 
-interface GroupUsersFormProps {
-  isOpen: boolean;
-  onClose: () => void;
-  group: Group;
-}
-
-interface NewUser {
-  name: string;
-  email: string;
-}
-
-const GroupUsersForm: React.FC<GroupUsersFormProps> = ({
-  isOpen,
-  onClose,
-  group,
-}) => {
-  const { addUserToGroup, removeUserFromGroup } = useGroupsStore();
-
-  const [newUser, setNewUser] = useState<NewUser>({
-    name: "",
-    email: "",
-  });
-
-  // Get the latest group data from store
-  const { groups } = useGroupsStore();
-  const currentGroup = groups.find((g) => g.id === group.id) || group;
-
-  const handleNewUserChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setNewUser((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+interface Props { isOpen: boolean; onClose: () => void; group: Group }
+export default function GroupUsersForm({ isOpen, onClose, group }: Props) {
+  const { groups, addUserToGroup, removeUserFromGroup, updateUserInGroup } = useGroupsStore();
+  const currentGroup = groups.find((item) => item.id === group.id) ?? group;
+  const [form, setForm] = useState({ name: "", email: "" });
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [error, setError] = useState("");
+  const [existingId, setExistingId] = useState("");
+  const available = [...new Map(groups.flatMap((item) => item.users).map((user) => [user.email.toLowerCase(), user])).values()]
+    .filter((user) => !currentGroup.users.some((member) => member.email.toLowerCase() === user.email.toLowerCase()));
+  const clear = () => { setForm({ name: "", email: "" }); setEditingId(null); setError(""); };
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    try {
+      if (editingId) updateUserInGroup(group.id, editingId, form);
+      else addUserToGroup(group.id, { id: crypto.randomUUID(), ...form });
+      clear();
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "Could not save recipient."); }
   };
-
-  const handleAddUser = () => {
-    if (newUser.name.trim() && newUser.email.trim()) {
-      const user: User = {
-        id: crypto.randomUUID(),
-        name: newUser.name.trim(),
-        email: newUser.email.trim(),
-      };
-
-      addUserToGroup(group.id, user);
-      setNewUser({ name: "", email: "" });
-    }
-  };
-
-  const handleRemoveUser = (userId: string) => {
-    removeUserFromGroup(group.id, userId);
-  };
-
-  const handleClearNewUser = () => {
-    setNewUser({ name: "", email: "" });
-  };
-
-  return (
-    <Modal
-      isOpen={isOpen}
-      onRequestClose={onClose}
-      className="fixed inset-0 flex items-center justify-center p-4 z-50"
-      contentLabel="Group Users Form Modal"
-      shouldCloseOnOverlayClick={true}
-    >
-      <div className="bg-white rounded-lg shadow-xl w-full max-w-md mx-auto">
-        {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-200">
-          <h2 className="text-xl font-semibold text-gray-900">
-            Manage Users - {currentGroup.name}
-          </h2>
-          <button
-            onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors"
-          >
-            <X size={20} />
-          </button>
-        </div>
-
-        {/* Content */}
-        <div className="p-6">
-          <div className="space-y-6">
-            {/* Add User Form */}
-            <div>
-              <h3 className="text-sm font-medium text-gray-700 mb-3">
-                Add User
-              </h3>
-              <div className="grid grid-cols-2 gap-3">
-                <input
-                  type="text"
-                  name="name"
-                  value={newUser.name}
-                  onChange={handleNewUserChange}
-                  className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
-                  placeholder="Name"
-                />
-                <input
-                  type="email"
-                  name="email"
-                  value={newUser.email}
-                  onChange={handleNewUserChange}
-                  className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
-                  placeholder="Email"
-                />
-              </div>
-              <div className="flex gap-2 mt-3">
-                <button
-                  type="button"
-                  onClick={handleAddUser}
-                  className="flex items-center gap-2 px-3 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors text-sm"
-                >
-                  <Plus size={16} />
-                  Add
-                </button>
-                <button
-                  type="button"
-                  onClick={handleClearNewUser}
-                  className="px-3 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition-colors text-sm"
-                >
-                  Clear
-                </button>
-              </div>
-            </div>
-
-            {/* Users List */}
-            <div>
-              <h3 className="text-sm font-medium text-gray-700 mb-3">
-                Users ({currentGroup.users.length})
-              </h3>
-              <div className="space-y-2 max-h-48 overflow-y-auto">
-                {currentGroup.users.length === 0 ? (
-                  <div className="text-center py-8 text-gray-500">
-                    <p className="text-sm">No users in this group yet</p>
-                    <p className="text-xs mt-1">
-                      Add users using the form above
-                    </p>
-                  </div>
-                ) : (
-                  currentGroup.users.map((user) => (
-                    <div key={user.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-md">
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-gray-900 truncate">
-                          {user.name}
-                        </p>
-                        <p className="text-xs text-gray-500 truncate">
-                          {user.email}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        aria-label={`Remove ${user.name}`}
-                        onClick={() => handleRemoveUser(user.id)}
-                        className="ml-2 p-1 text-red-500 hover:text-red-700 hover:bg-red-50 rounded transition-colors"
-                      >
-                        <Trash2 size={16} />
-                      </button>
-                    </div>
-                  ))
-                )}
-              </div>
-            </div>
-
-            {/* Footer */}
-            <div className="flex justify-end gap-3">
-              <button
-                type="button"
-                onClick={onClose}
-                className="px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
+  const startEdit = (user: User) => { setEditingId(user.id); setForm({ name: user.name, email: user.email }); setError(""); };
+  return <Modal isOpen={isOpen} onRequestClose={onClose} contentLabel="Group Users Form Modal"
+    className="fixed inset-0 flex items-center justify-center p-4 z-50" shouldCloseOnOverlayClick>
+    <div className="bg-white rounded-lg shadow-xl w-full max-w-lg mx-auto max-h-[90vh] overflow-y-auto">
+      <div className="flex items-center justify-between p-6 border-b border-gray-200">
+        <h2 className="text-xl font-semibold">Manage Users - {currentGroup.name}</h2>
+        <button aria-label="Close recipient manager" onClick={onClose}><X size={20} /></button>
       </div>
-    </Modal>
-  );
-};
-
-export default GroupUsersForm;
+      <div className="p-6 space-y-5">
+        <form onSubmit={submit} className="space-y-3">
+          <h3 className="font-medium">{editingId ? "Edit Recipient" : "Add User"}</h3>
+          <p className="text-sm text-slate-600">Fictional names and example.com, example.net, example.org, or .test addresses only.</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input aria-label="Recipient Name" placeholder="Name" className="border rounded-md px-3 py-2 min-w-0" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} required />
+            <input aria-label="Recipient Email" placeholder="Email" type="email" className="border rounded-md px-3 py-2 min-w-0" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} required />
+          </div>
+          {error && <p role="alert" className="text-red-700">{error}</p>}
+          <div className="flex gap-2"><button className="bg-blue-600 text-white rounded-md px-3 py-2" type="submit">{editingId ? "Save Recipient" : "Add"}</button><button type="button" onClick={clear} className="border rounded-md px-3 py-2">{editingId ? "Cancel Edit" : "Clear"}</button></div>
+        </form>
+        {available.length > 0 && <div className="flex flex-wrap gap-2">
+          <select aria-label="Existing recipient" className="border rounded-md p-2 min-w-0 max-w-full" value={existingId} onChange={(event) => setExistingId(event.target.value)}>
+            <option value="">Choose an existing recipient</option>{available.map((user) => <option key={user.id} value={user.id}>{user.name} ({user.email})</option>)}
+          </select>
+          <button disabled={!existingId} className="border rounded-md px-3 py-2 disabled:opacity-50" onClick={() => {
+            const user = available.find((item) => item.id === existingId);
+            if (user) { try { addUserToGroup(group.id, { ...user }); setExistingId(""); setError(""); } catch (cause) { setError(cause instanceof Error ? cause.message : "Could not assign recipient."); } }
+          }}>Assign to Group</button>
+        </div>}
+        <input aria-label="Search group recipients" placeholder="Search this group's recipients" value={query} onChange={(event) => setQuery(event.target.value)} className="w-full border rounded-md p-2" />
+        <section><h3 className="font-medium mb-3">Users ({currentGroup.users.length})</h3>
+          {!currentGroup.users.length ? <p>No users in this group yet</p> : <ul className="space-y-2 max-h-60 overflow-y-auto">
+            {currentGroup.users.filter((user) => `${user.name} ${user.email}`.toLowerCase().includes(query.toLowerCase())).map((user) => <li key={user.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-md gap-2">
+              <div className="min-w-0"><p className="text-sm font-medium truncate">{user.name}</p><p className="text-xs text-gray-600 break-all">{user.email}</p></div>
+              <div className="flex gap-2 shrink-0"><button aria-label={`Edit ${user.name}`} onClick={() => startEdit(user)} className="text-blue-600 p-1"><Edit size={16} /></button>
+                <button aria-label={`Remove ${user.name}`} onClick={() => { removeUserFromGroup(group.id, user.id); if (editingId === user.id) clear(); }} className="text-red-600 p-1"><Trash2 size={16} /></button></div>
+            </li>)}
+          </ul>}
+          {currentGroup.users.length > 0 && !currentGroup.users.some((user) => `${user.name} ${user.email}`.toLowerCase().includes(query.toLowerCase())) && <p>No matching recipients.</p>}
+        </section>
+        <div className="flex justify-end"><button onClick={onClose} className="border px-4 py-2 rounded-md">Close</button></div>
+      </div>
+    </div>
+  </Modal>;
+}

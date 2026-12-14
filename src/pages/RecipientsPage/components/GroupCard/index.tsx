@@ -47,7 +47,8 @@ export default function GroupCard({
         </div>
 
         {/* User Count */}
-        <div
+        <button
+          type="button"
           className="flex items-center gap-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer w-fit p-2 rounded-md"
           onClick={() => handleEditUsers(group)}
         >
@@ -58,7 +59,7 @@ export default function GroupCard({
             </span>
           </div>
           <Edit size={14} />
-        </div>
+        </button>
       </div>
     </div>
   );

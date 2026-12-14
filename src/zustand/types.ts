@@ -1,5 +1,4 @@
 import type { LetterTheme } from "@/pages/BuildPage/logic/types";
-import type { ReactNode } from "react";
 
 // User types
 export interface User {
@@ -22,6 +21,7 @@ export interface UserLink {
   groupId: string;
   userId: string;
   userEmail: string;
+  userName?: string;
   opened: boolean;
   ctaClicked: boolean;
 }
@@ -38,7 +38,15 @@ export interface EmailTheme {
   mainColor: string;
   secondaryColor: string;
   textColor: string;
-  icon: ReactNode;
+}
+
+export type CampaignStatus = "draft" | "simulated";
+export interface EngagementEvent {
+  id: string;
+  linkId: string;
+  type: "open" | "click";
+  createdAt: string;
+  source: "demo-seed" | "local-preview" | "legacy-simulation";
 }
 
 export interface Campaign {
@@ -48,6 +56,18 @@ export interface Campaign {
   email: EmailContent;
   theme: EmailTheme;
   links: UserLink[];
+  status: CampaignStatus;
+  updatedAt: string;
+  groupIds: string[];
+  events: EngagementEvent[];
+}
+
+export interface CampaignInput {
+  id?: string;
+  chosenTheme: LetterTheme;
+  email: EmailContent;
+  theme: EmailTheme;
+  groups: Group[];
 }
 
 // Store state types
@@ -71,15 +91,13 @@ export interface GroupsActions {
   deleteGroup: (id: string) => void;
   addUserToGroup: (groupId: string, user: User) => void;
   removeUserFromGroup: (groupId: string, userId: string) => void;
+  updateUserInGroup: (groupId: string, userId: string, user: Omit<User, "id">) => void;
 }
 
 export interface CampaignsActions {
-  addCampaign: (
-    chosenTheme: LetterTheme,
-    content: EmailContent,
-    theme: EmailTheme,
-    groups: Group[]
-  ) => void;
+  saveCampaign: (input: CampaignInput, simulate: boolean) => string;
+  deleteCampaign: (id: string) => void;
+  duplicateCampaign: (id: string) => string;
   updateLinkOpened: (linkId: string) => void;
   updateLinkCtaClicked: (linkId: string) => void;
 }

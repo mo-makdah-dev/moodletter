@@ -9,7 +9,7 @@ const patterns = [
   ['credential-assignment', /(?:password|secret|api[_-]?key|access[_-]?token)\s*[:=]\s*["'][^"'\s]{8,}["']/gi],
 ];
 const emailPattern = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
-const isSynthetic = (value) => /@(?:example\.(?:com|net|org)|[^@]*\.test|localhost|(?:[\w.-]+\.)?noreply\.github\.com)$/i.test(value);
+const isSynthetic = (value) => /@(?:example\.(?:com|net|org)|[^@]*\.(?:test|invalid)|localhost|(?:[\w.-]+\.)?noreply\.github\.com)$/i.test(value);
 
 const isAttribution = (path) => path === 'public/third-party-notices.txt' || path.startsWith('third_party/licenses/');
 function scan(buffer, attribution = false) {
@@ -24,7 +24,7 @@ function scan(buffer, attribution = false) {
   return { binary: false, categories };
 }
 
-const currentFiles = git('ls-files', '-z').toString().split('\0').filter(Boolean);
+const currentFiles = git('ls-files', '--cached', '--others', '--exclude-standard', '-z').toString().split('\0').filter(Boolean);
 const current = currentFiles.filter(existsSync).flatMap((path) => {
   const result = scan(readFileSync(path), isAttribution(path));
   return result.categories.length ? [{ path, ...result }] : [];

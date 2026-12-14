@@ -1,100 +1,54 @@
-import type { Group } from "@/zustand";
 import { useState } from "react";
-import { useCampaignsStore } from "@/zustand";
-import { useNavigate } from "react-router-dom";
+import { useCampaignsStore, useGroupsStore } from "@/zustand";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import type { ThemeConfigs } from "../logic/types";
+import type { Group } from "@/zustand";
+import { validActionUrl } from "@/utils/validation";
+import { useStorageHealth } from "@/zustand/storage";
 
-export const useNewsLetterBuilder = () => {
-  const { addCampaign } = useCampaignsStore();
+export const useNewsLetterBuilder = (selectedTheme: ThemeConfigs) => {
+  const [params] = useSearchParams();
+  const { campaigns, saveCampaign } = useCampaignsStore();
+  const { groups } = useGroupsStore();
+  const original = campaigns.find((campaign) => campaign.id === params.get("campaign"));
   const navigate = useNavigate();
-  const [title, setTitle] = useState("");
-  const [content, setContent] = useState("");
-  const [actionUrl, setActionUrl] = useState("");
-  const [actionLabel, setActionLabel] = useState("");
-  const [selectedColorIndex, setSelectedColorIndex] = useState(0);
-  const [isSending, setIsSending] = useState(false);
-  const [selectedGroups, setSelectedGroups] = useState<Group[]>([]);
-
+  const [title, setTitle] = useState(original?.email.title ?? "");
+  const [content, setContent] = useState(original?.email.content ?? "");
+  const [actionUrl, setActionUrl] = useState(original?.email.actionUrl ?? "");
+  const [actionLabel, setActionLabel] = useState(original?.email.actionLabel ?? "");
+  const [selectedColorIndex, setSelectedColorIndex] = useState(() => Math.max(0, selectedTheme.colors.findIndex((color) => color === original?.theme.mainColor)));
+  const [selectedGroupIds, setSelectedGroupIds] = useState(original?.groupIds ?? []);
+  const [error, setError] = useState("");
+  const [savedId, setSavedId] = useState(original?.id);
+  const selectedGroups = groups.filter((group) => selectedGroupIds.includes(group.id));
+  const editingSimulated = original?.status === "simulated";
+  const missingCampaign = params.has("campaign") && !original;
   const resetForm = () => {
-    setTitle("");
-    setContent("");
-    setActionUrl("");
-    setActionLabel("");
-    setSelectedColorIndex(0);
-    setSelectedGroups([]);
+    setTitle(""); setContent(""); setActionUrl(""); setActionLabel("");
+    setSelectedColorIndex(0); setSelectedGroupIds([]); setError("");
   };
-
-  const setForm = (
-    item: "title" | "content" | "actionUrl" | "actionLabel",
-    value: string
-  ) => {
-    if (item === "title") setTitle(value);
-    if (item === "content") setContent(value);
-    if (item === "actionUrl") setActionUrl(value);
-    if (item === "actionLabel") setActionLabel(value);
+  const setForm = (item: "title" | "content" | "actionUrl" | "actionLabel", value: string) => {
+    ({ title: setTitle, content: setContent, actionUrl: setActionUrl, actionLabel: setActionLabel })[item](value);
   };
-
-  const setGroups = (groups: Group[]) => {
-    setSelectedGroups(groups);
-  };
-
-  const setColorIndex = (index: number) => {
-    setSelectedColorIndex(index);
-  };
-
-  const sendNewsLetter = (selectedTheme: ThemeConfigs) => {
-    setIsSending(true);
-
-    // Create the email content
-    const emailContent = {
-      title,
-      content,
-      actionUrl,
-      actionLabel,
-    };
-
-    // Create the email theme
-    const emailTheme = {
-      mainColor: selectedTheme.colors[selectedColorIndex],
-      secondaryColor: selectedTheme.secondaryColors[selectedColorIndex],
-      textColor: selectedTheme.textColors[selectedColorIndex],
-      icon: selectedTheme.icon,
-    };
-
-    // Add campaign to store
-    addCampaign(selectedTheme.theme, emailContent, emailTheme, selectedGroups);
-
-    // Simulate sending delay
-    setTimeout(() => {
-      setIsSending(false);
-      resetForm();
-
-      // Navigate to campaigns page
+  const save = (simulate: boolean) => {
+    setError("");
+    if (missingCampaign) { setError("This campaign was removed. Start a new newsletter."); return; }
+    try {
+      const id = saveCampaign({ id: savedId, chosenTheme: selectedTheme.theme,
+        email: { title: title.trim(), content, actionUrl: actionUrl.trim(), actionLabel: actionLabel.trim() },
+        theme: { mainColor: selectedTheme.colors[selectedColorIndex], secondaryColor: selectedTheme.secondaryColors[selectedColorIndex], textColor: selectedTheme.textColors[selectedColorIndex] },
+        groups: selectedGroups }, simulate);
+      setSavedId(id);
+      if (useStorageHealth.getState().issues["campaigns-storage"]) { setError("Campaign is in memory only. Resolve the storage warning before leaving this page."); return; }
       navigate("/campaigns");
-    }, 1000);
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "Could not save this campaign."); }
   };
-
-  const disabled =
-    !title ||
-    !content ||
-    !actionUrl ||
-    !actionLabel ||
-    isSending ||
-    selectedGroups.length === 0;
-
   return {
-    title,
-    content,
-    actionUrl,
-    actionLabel,
-    isSending,
-    resetForm,
-    setForm,
-    sendNewsLetter,
-    disabled,
-    setColorIndex,
-    selectedColorIndex,
-    setGroups,
-    selectedGroups,
+    title, content, actionUrl, actionLabel, selectedColorIndex, selectedGroups,
+    resetForm, setForm, setColorIndex: setSelectedColorIndex,
+    setGroups: (values: Group[]) => setSelectedGroupIds(values.map((group) => group.id)),
+    sendNewsLetter: () => save(true), saveDraft: () => save(false),
+    isSending: false, editingSimulated, error,
+    disabled: missingCampaign || editingSimulated || !title.trim() || !content.trim() || !actionLabel.trim() || !validActionUrl(actionUrl) || !selectedGroups.some((group) => group.users.length),
   };
 };

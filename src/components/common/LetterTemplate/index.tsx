@@ -89,7 +89,7 @@ export const LetterTemplate: React.FC<LetterTemplateProps> = ({
           </div>
         </div>
 
-        <div className="text-gray-500 italic text-lg text-center px-2">
+        <div className="text-gray-500 italic text-lg text-center px-2 whitespace-pre-wrap break-words">
           {contentText}
         </div>
 

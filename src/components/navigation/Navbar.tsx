@@ -6,13 +6,11 @@ export const Navbar = () => {
   const navigate = useNavigate();
 
   const handleLogoClick = () => {
-    // Force refresh by navigating to home and then reloading the page
     navigate("/");
-    window.location.reload();
   };
 
   return (
-    <div className="w-full h-16 flex justify-between items-center bg-gradient-to-r from-[#F2580D] to-[#F8AB86] px-4">
+    <nav className="w-full flex flex-wrap gap-3 py-3 justify-between items-center bg-gradient-to-r from-[#F2580D] to-[#F8AB86] px-4">
       <button
         onClick={handleLogoClick}
         className="flex items-center gap-2 text-white font-bold hover:opacity-80 transition-opacity cursor-pointer"
@@ -25,6 +23,6 @@ export const Navbar = () => {
         <NavButton to="recipients" />
         <NavButton to="campaigns" />
       </div>
-    </div>
+    </nav>
   );
 };

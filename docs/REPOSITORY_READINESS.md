@@ -1,68 +1,107 @@
-# Repository preparation and readiness
+# RCS V2 repository preparation review
 
-Prepared on 2026-12-13 for review against the supplied Realistic Coding Sessions requirements. This is an engineering report, not official Alignerr acceptance or a completed evaluation questionnaire.
+Review date: 2026-12-14. This report addresses the requirements supplied by the
+user. It is an engineering review, not Alignerr approval or a Meridian submission.
 
-## Scope and history
+## Repository and authentic history
 
-The public repository is [mo-makdah-dev/newsletter-fe](https://github.com/mo-makdah-dev/newsletter-fe). Preparation branches from `main` at `c99dcb7378a143a7640bd1ec181489a8761b94d9`. The fetched repository had 12 commits dated 2025-09-08 through 2025-09-09, one published branch and no published tags. The initial commit already contained the application; this establishes an existing repository, not any particular level of historical development activity or official project eligibility.
+Repository: https://github.com/mo-makdah-dev/newsletter-fe
 
-The preparation branch is `codex/alignerr-repository-preparation`. No original commit is changed, backdated, squashed or force-pushed. New preparation commits use the repository owner's GitHub noreply identity rather than reproducing the old personal contact address. Existing functionality, stack, routes, storage keys and campaign records are preserved.
+Default branch: `main`. Preparation branch: `codex/alignerr-repository-preparation`.
+Original baseline: `c99dcb7378a143a7640bd1ec181489a8761b94d9`, with 12 authentic
+original commits from September 2025. Prior preparation commits are preserved.
+This pass extends the existing application and PR #1; no original commit is
+rewritten, backdated, squashed or force-pushed. Repository visibility remains
+public. No open-source license is required or added for eligibility. The prior
+unmerged MIT addition is removed so the proposed tree retains the default
+branch's original absence of a project license. Dependency notices are preserved.
 
-## Compliance classification
+## Compliance table
 
-| Requirement | Status | Evidence and limits |
+| Requirement | Status | Evidence / limitation |
 | --- | --- | --- |
-| Established repository | PASS | Existing source and 12 original commits predate preparation; baseline SHA above. Eligibility thresholds beyond the supplied requirements remain unverified. |
-| Public accessibility | PASS | Anonymous public repository metadata and public Git fetch verified during preparation; no visibility setting changed. |
-| Permissive licensing | PASS | Standard MIT license, npm metadata and README added under express authorization for owner-controlled materials. This does not prove title to every historical item or relicense dependencies. |
-| Third-party asset rights | UNVERIFIED | Current undocumented favicon and unused Vite logo removed; original SVG added; dependency texts/inventory retained. Historical PNG/ICO provenance and any employer/client rights require evidence beyond engineering changes. |
-| Personal and confidential data | FAIL | Current application and synthetic tests contain no real recipient data or detected credentials. One personal/work email identity remains in original author/committer metadata; complete historical privacy is incompatible with preserving that metadata. Values are not reproduced here. |
-| Offline compatibility | PASS | Client-only runtime with local assets/fonts and no service dependencies; default external CTA suppression; two browser workflows pass with off-origin traffic blocked and zero unexpected external attempts. Provisioning dependencies/browser/system libraries must happen before isolation. |
-| Prohibited functionality | PASS | Source/dependencies implement a newsletter UI and browser bookkeeping; no listed prohibited functionality found. Existing AI-assisted development disclosures retained. This is a source review, not platform approval. |
-| Build and verification status | PASS | Clean installation, build, type checking, lint, audit, notices and two Chromium tests pass on Windows and Ubuntu 24.04 CI; the actual Alignerr runner remains unverified. |
-| Preservation of authentic development history | PASS | Preparation starts at the exact original head and preserves all reachable original objects; no rewrite or force push. |
-| Remaining meaningful development opportunities | PASS | Genuine existing validation, persistence, recipient-lifecycle, accessibility and coverage limitations are documented, without manufacturing defects or writing a project proposal. |
+| Existing working application and authentic history | PASS | Existing React app and original baseline preserved; ancestry/fsck verification |
+| Functional dashboard | PASS | Stored campaign/status/audience/engagement counts; synthetic labels |
+| Campaign management | PASS | Create/edit/duplicate/delete, draft save/reopen, details, preview, group selection |
+| Existing newsletter editor | PASS | Original text/template architecture, four themes, colors, live preview, saved drafts |
+| Recipient/group management | PASS | CRUD, assignment, search/filter, duplicate checks, synthetic-domain validation |
+| Local campaign simulation | PASS | Browser-local snapshots and unique events; no emails/providers |
+| Analytics/comparison | PASS | Shared stored-data metrics and source-labelled event records |
+| Preserve actual technology stack | PASS | React 19, TypeScript 5.8, Vite 7, Tailwind 4, Zustand 5, React Router 7 |
+| Browser persistence | PASS | Original keys retained; version-0 migration, structural checks and failure warnings |
+| Runtime isolation | PASS | Nine Chromium workflows block off-origin traffic; zero attempted egress or uncaught page errors |
+| Actual target RCS image compatibility | UNVERIFIED | No access to official image; compatible browser/system libraries must be provisioned |
+| Visibility and licensing preservation | PASS | Public visibility unchanged; no project license added to original unlicensed baseline |
+| Third-party dependencies/notices | PASS | Locked inventory and installed-package notices retained/generated; original terms apply |
+| All historical asset/source ownership | UNVERIFIED | Two old binary icons have undocumented provenance; repository control does not establish rights |
+| Synthetic current demo/workflows | PASS | Deterministic example-domain recipients/campaigns/events; no production configuration |
+| Complete historical personal-data clearance | FAIL | One non-example author/committer email identity remains; no rewrite permitted |
+| Listed prohibited product functionality | PASS | Source/dependency review found newsletter UI/simulation only; AI tool disclosures are development provenance |
+| Code quality/build/tests | PASS | Clean install, referenced TypeScript checks, lint, production build and nine browser workflows pass on Windows |
+| Accurate required documentation | PASS | Architecture, functionality, offline setup, data model, testing, limitations and report |
+| Genuine future development scope | PASS | Existing architectural/functional limits documented without invented defects or milestone submissions |
+| GitHub branch/commits/PR | UNVERIFIED | Existing draft PR #1; V2 push and Linux CI status will be recorded after execution |
+| Conditional merge | NOT APPLICABLE | Merge condition is unmet while historical privacy and ownership blockers remain |
+| Backend/PostgreSQL/Redis/Docker/GPU/audio/SMTP | NOT APPLICABLE | None required by this application |
+| Official evaluation approval | UNVERIFIED | Must still be obtained through Meridian |
 
-PostgreSQL, Redis, Docker, GPUs, audio, external authentication and email-delivery credentials are NOT APPLICABLE to this application. Ownership and official eligibility cannot be certified by changing code.
+## Verification ledger
 
-## Verification evidence
+Executed on Windows with Node 24.11.0 and npm, 2026-12-14:
 
-Baseline `npm install` succeeded using the original Yarn resolution as input to npm. The existing production build passed; baseline lint reported three unused imports. The former `npm run check` used `tsc --noEmit` against an empty reference-only root and did not actually check app projects; it now uses `tsc -b` and includes test/tool configuration.
-
-| Check | Result at preparation review |
+| Check | Result |
 | --- | --- |
-| Dependency installation | PASS — final clean `npm ci --no-audit --no-fund` on Windows and Ubuntu 24.04 CI |
-| Development startup | PASS — Vite 7.3.8 at loopback port 5173 |
-| Production build | PASS — TypeScript and Vite output in ignored `dist/` |
-| Type checking | PASS — app, Vite and Playwright projects |
-| Lint | PASS — no warnings/errors after import cleanup |
-| Existing automated tests | NOT APPLICABLE — none existed at the original head |
-| Added browser regression tests | PASS — 2 Chromium tests; recipient CRUD, builder, previews, analytics and missing routes |
-| Browser persistence | PASS — reload and restoration of saved localStorage into fresh browser contexts |
-| Offline runtime / unexpected requests | PASS — off-origin traffic aborted and monitored; zero attempted external requests in both workflows |
-| Development browser smoke | PASS — all four themes, malformed partial URL, local CTA navigation, served notices and visual inspection; zero page errors/external requests |
-| Connected-mode opt-in | PASS — `VITE_ALLOW_EXTERNAL_LINKS=true` preserves the normalized external HTTPS target; verified without visiting it or sending external requests |
-| Dependency advisory audit | PASS — final online `npm audit` reported 0 known vulnerabilities on 2026-12-13 after compatible updates; this is time-dependent |
-| Notice generation | PASS — full installed-package notices and locked dependency inventory generated locally |
-| Ubuntu 24.04 CI | PASS — [push workflow](https://github.com/mo-makdah-dev/newsletter-fe/actions/runs/49150976845) and [PR workflow](https://github.com/mo-makdah-dev/newsletter-fe/actions/runs/49150983644) for implementation commit `4de9ced547a72385aa3b7920a54baa59f6e589f0`, including 2/2 Chromium tests |
-| Official isolated runner | UNVERIFIED — no access to an actual Alignerr session image; Ubuntu 26.04 needs a different compatible browser provisioning path |
+| Locked dependency installation | PASS - `npm ci --no-audit --no-fund`; 330 packages installed |
+| TypeScript | PASS - `npm run check` checks app, tooling and browser tests through project references |
+| Lint | PASS - `npm run lint`, zero warnings/errors |
+| Production build | PASS - `npm run build`, local JS/CSS output |
+| Development startup | PASS - Vite loopback HTML and transformed entry module served successfully |
+| Browser workflows | PASS - 9/9 tests, final run exited successfully in 15.7 seconds |
+| Runtime egress/page errors | PASS - every covered browser workflow monitors/blocks off-origin requests; zero attempted egress and uncaught page errors |
+| Refresh and restored persistence | PASS - original regressions plus saved drafts, recipient/group changes, and legacy migration |
+| Storage failure recovery reporting | PASS - corrupt values retained; quota failures visibly remain in memory |
+| Mobile/visual inspection | PASS - 390px builder/recipients overflow checks; desktop dashboard and mobile editor captures inspected |
+| Dependency notices | PASS - texts for 265 installed packages plus full lockfile inventory |
+| Online dependency advisory check | PASS - `npm audit --json`, zero known vulnerabilities on review date |
+| Redacted repository audit | PASS for current credential-pattern/contact scan; historical contact and binary-rights limitations remain separately classified |
+| Original-head ancestry / Git integrity | PASS - original head remains ancestor, `git fsck --full` reports no corruption (one harmless dangling empty tree) |
+| Diff formatting | PASS - `git diff --check` |
+| Ubuntu 24.04 CI | UNVERIFIED for this V2 update until its workflow completes |
+| Actual RCS runner | UNVERIFIED - unavailable; no checks counted as executed there |
 
-The first build/lint attempts were started before dependency installation finished and reported missing executables; they were rerun successfully after installation. One clean-install attempt encountered a Windows native-module lock from the task's dev server; that server was stopped before retrying. The first Ubuntu CI attempt passed installation, type checking, lint, audit, notice generation and build, then failed browser provisioning because `ubuntu-latest` resolved to Ubuntu 26.04, unsupported by pinned Playwright 1.58.2. CI now targets supported Ubuntu 24.04; the failed run did not execute browser tests. Failures were not hidden or counted as passes. Browser provisioning downloaded Chromium during preparation; runtime checks themselves do not fetch external dependencies. The GitHub workflow installs dependencies online before testing runtime isolation.
+Failed/interrupted attempts are not counted as passes: the first sandboxed npm
+install failed with an npm exit-handler error; the authorized retry succeeded.
+The new browser tests initially exposed missing DOM types in the test tsconfig;
+adding the appropriate DOM library fixed the check. All nine first-run browser
+assertions passed, but the sandboxed command hung during local-server teardown
+and was interrupted. The final authorized run passed and exited normally.
+Installation emits the existing ESLint 9.35.0 deprecation notice; this is not
+silently removed or treated as a lint error. Actual target-image provisioning
+and provenance checks needing owner evidence remain blocked/unverified, not
+skipped tests represented as passes.
 
-## Audit coverage and findings
+Preparation uses a separate checkout to preserve unrelated local state.
+Screenshots: [dashboard](screenshots/dashboard.png),
+[mobile builder](screenshots/builder-mobile.png),
+[mobile recipients](screenshots/recipients-mobile.png), and
+[campaign preview](screenshots/campaign-preview.png). All show fictional data.
 
-All reachable refs were fetched. The baseline scan covered all 12 commit messages, author/committer email metadata and 69 unique reachable blobs, including deleted files. Manual source review checked configuration, data stores, network references and asset usage. There were no real recipient fixtures, environment files, credential assignments/private keys or production configurations detected in source contents. A reserved example URL was the only default URL placeholder.
+## Unresolved compliance concerns
 
-The two reachable historical binary assets are `public/icon.png` (also in the former current tree) and `public/icon.ico` (deleted earlier in history). Their appearance/provenance is not proof of ownership. The PNG depicts a generic envelope; historical binaries have not been certified free of metadata or cleared for redistribution. The current SVG is newly authored and has no dependency on those files. No original secrets or contacts are printed in this report. Required third-party copyright attribution remains separate from personal recipient data.
+1. A personal/work-domain email identity remains in original author/committer
+   metadata. Matched values are not printed. Current application fixtures contain
+   synthetic data, but the full historical privacy requirement is not satisfied.
+2. Historical `public/icon.png` and `public/icon.ico` objects remain reachable.
+   Their provenance/redistribution rights were not established. The current
+   original SVG does not use them. Removing current files does not clear history.
+3. Source/asset ownership and possible employer/client obligations cannot be
+   certified from account ownership or commit metadata. No such rights are
+   fabricated. No prohibited product functionality was found to report as a
+   separate eligibility blocker.
+4. The official isolated image and acceptance decision are unavailable. A
+   provisioned Ubuntu 24.04 verification environment is evidence of compatibility,
+   not proof that the actual RCS image has the necessary browser libraries.
 
-`npm run audit:repository` prints categories, paths and object IDs, never matched credential/contact values. It is heuristic, skips binary contents and cannot prove absence of all secrets or confidentiality issues. It does not inspect unreachable Git objects, remote service settings, browser profiles or external employer agreements. No history rewrite is performed. If the historical contact metadata or asset rights are disqualifying, the owner/platform must resolve the conflict with the explicit preserve-history requirement.
-
-## Changes and remaining concerns
-
-Changes include npm lockfile/provisioning, accurate Node engines, corrected type checking, scoped ESLint configuration, Playwright verification, Linux CI, offline-safe CTA handling, explicit simulated-send copy, React Modal setup/list-key cleanup, an original favicon, expanded ignore rules, MIT licensing, dependency notices and the documentation in this directory. Unused generated starter art and the duplicate Yarn lockfile were removed. No generated build output, browser binaries, npm cache or node_modules are tracked.
-
-Remaining external concerns are historical asset provenance, historical personal commit metadata, any employer/client ownership obligations, and the platform's actual acceptance decision. The original README's AI tool disclosure is retained and Codex preparation assistance is added. No questionnaire answers or project proposal were written.
-
-Draft review: [pull request #1](https://github.com/mo-makdah-dev/newsletter-fe/pull/1), targeting `main`. The PR Files changed view is the complete file manifest. The implementation is verified at `4de9ced547a72385aa3b7920a54baa59f6e589f0`; a subsequent documentation-only commit records these observed results.
-
-See [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) for the genuine technical limitations and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for licensing scope and attribution sources.
+These concerns keep the PR unmerged under the user's conditional merge rule.
+No history rewrite, visibility change or unrelated branch deletion is performed.
+No Alignerr questionnaire, personal motivation or milestone submission is written.

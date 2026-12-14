@@ -1,16 +1,16 @@
 # Local and offline development
 
-## Requirements
+## Provisioning
 
-Use Node.js 24.11.0 (the `.nvmrc` version), npm and a local Chromium browser. The package engine also permits Node 20.19+ in the 20.x line or Node 22.12+. The documented verification uses Node 24.11.0; every permitted version has not been tested. Four CPU cores and 16 GB RAM are sufficient target resources; no artificial workload or large dataset is included.
+Use Node.js 24.11.0 (`.nvmrc`) and npm. The package engine also permits supported
+Node 20.19+/22.12+ versions; not every permitted release is tested. The application
+needs no Docker, GPU, audio, PostgreSQL, Redis, SMTP, account, or production data.
 
-No Docker, GPU, audio, external accounts, API keys, production services or database servers are needed. The application is static browser code with localStorage.
-
-## Provision before an isolated session
+Before entering an isolated session, use the available npm registry/mirror:
 
 ```sh
 npm ci --no-audit --no-fund
-npx playwright install chromium
+npx playwright install --with-deps chromium
 npm run notices
 npm run check
 npm run lint
@@ -18,46 +18,53 @@ npm run build
 npm test
 ```
 
-Use Ubuntu 24.04 for the pinned Playwright version and provision Chromium's system libraries in the image/setup phase, for example with `npx playwright install --with-deps chromium`. That command may need package-manager privileges and network access. Do not defer browser downloads or system library installation until an offline session. The npm mirror supplies npm packages, **not** Playwright browser binaries. A preinstalled compatible Chromium executable or the matching Playwright browser cache must be staged separately. Ubuntu 26.04 is not supported by this pinned Playwright release; if the actual session image differs, its browser provisioning needs separate verification.
+On Windows use `npx playwright install chromium`; system libraries are a Linux
+provisioning concern. The committed workflow uses Ubuntu 24.04. Playwright 1.58.2
+needs compatible browser binaries and OS libraries staged beforehand; npm mirrors
+alone do not provide them. The actual RCS image/preinstalled browser is unverified.
+Do not copy Windows node_modules to Linux. Optional native package records for
+Linux are present in the lockfile. An empty npm cache cannot install fully offline.
 
-Use the committed npm lockfile; the old Yarn lockfile was replaced to keep one reproducible dependency resolution. Optional native packages differ across operating systems. Install on the target Linux machine; do not copy Windows `node_modules` to Linux. The npm lock includes Linux native-platform package records.
-
-## Running locally
+## Run the application
 
 ```sh
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Open `http://127.0.0.1:5173`. For production output:
+Open `http://127.0.0.1:5173`. To run production output:
 
 ```sh
 npm run build
 npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-Open `http://127.0.0.1:4173`. Browser data is separate between these ports. Keep the chosen origin constant when testing persistence. Vite preview provides local history fallback. Other static servers must also serve `index.html` for `/recipients`, `/campaigns` and `/view/...` routes.
+Open `http://127.0.0.1:4173`. Keep the origin constant for browser persistence;
+these two ports have different storage. Keep the local server running: there
+is no service worker or standalone file:// mode. No remote runtime services,
+hosted assets/fonts, authentication or email providers are needed.
 
-## Runtime without internet
+## Synthetic starting data
 
-With dependencies, notices and browser binaries already provisioned, all application screens and simulated workflows work with loopback access only. No hosted fonts or assets need a warm internet cache. The Playwright suite starts a production preview, aborts all off-origin requests, records attempted external requests, and asserts that none were attempted in the covered workflows. This models loss of external connectivity while preserving the local server; `context.setOffline(true)` would also disable the loopback server and is not the intended environment.
+Open Campaigns and choose **Load synthetic demo**. The same fixed dataset is
+recreated each time, after confirmation if replacing browser data. See
+[DATA_MODEL.md](DATA_MODEL.md) for counts, statuses and event provenance.
+Alternatively start empty and enter fictional recipients on reserved example
+domains. Save Draft before leaving the editor. Real emails are never sent.
 
-There is no service worker. The app needs its running local HTTP server; it is not a standalone PWA capable of reloading after that server stops. `npm ci --offline` additionally requires a fully prepopulated npm cache; it is not promised for an empty cache. If an npm mirror is available during setup, configure it in that environment without committing registry credentials.
+## Configuration and egress verification
 
-## Configuration and synthetic data
+No .env file is required. Leave `VITE_ALLOW_EXTERNAL_LINKS` unset/false for
+isolated sessions. The existing connected-mode opt-in is documented in
+`.env.example`; changing it needs a restart/rebuild. Never put secrets in public
+Vite variables. Local CTA routes remain usable with no external traffic.
 
-No `.env` file is required. `.env.example` documents the single optional setting. By default external CTA navigation is suppressed while local clicks are recorded. `VITE_ALLOW_EXTERNAL_LINKS=true` is an explicit opt-in for connected use; restart the dev server or rebuild after changing it. Leave it false/unset for isolated sessions. Vite variables are public bundle content, so never put credentials there.
+Browser tests run a loopback preview, block every off-origin request, monitor
+attempted requests, and require zero unexpected attempts or browser page errors.
+`context.setOffline(true)` would block the local server too, so it is not used.
+These checks demonstrate covered runtime workflows under blocked external egress;
+they are not evidence of access to or approval by the official RCS runner.
 
-Start with an empty browser profile and enter synthetic recipients such as `Alex Example <alex@example.com>`. No seed import or backend is necessary. A local CTA such as `/campaigns` can be used without outbound navigation. Resetting the demo means clearing only `groups-storage` and `campaigns-storage` in this origin's browser developer tools; doing so removes that browser's local data.
-
-## Checks
-
-| Command | What it checks |
-| --- | --- |
-| `npm run check` | TypeScript app, Vite, Playwright configuration and tests using project references |
-| `npm run lint` | Existing ESLint rules plus Node tooling/test configuration |
-| `npm run build` | TypeScript compilation and Vite production assets |
-| `npm test` | Two Chromium workflows: recipient CRUD, builder, previews, engagement, persistence and external-request monitoring; requires an existing build |
-| `npm run audit:repository` | Redacted best-effort current-tree and reachable-history credential/contact scan |
-| `npm run notices` | Complete locked dependency inventory and installed-package license texts; no network |
-
-`npm audit` is an optional **online** advisory check during preparation, not an offline session requirement. The GitHub workflow provisions Ubuntu, dependencies and Chromium online, then runs the same browser isolation checks. It is not an official Alignerr runner.
+Browser storage tools can back up or explicitly clear `groups-storage` and
+`campaigns-storage`. Corrupt values remain intact until recovered/cleared and
+the page reloaded. The test suite uses clean temporary browser contexts and
+does not touch the user's personal browser profile.

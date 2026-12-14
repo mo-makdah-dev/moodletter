@@ -41,6 +41,7 @@ export const NewsLetterBuilderForm = ({
       <div className="flex flex-col gap-2">
         <label className="text-sm font-semibold">Newsletter Title</label>
         <input
+          aria-label="Newsletter Title"
           type="text"
           className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-slate-300"
           placeholder="Enter your newsletter title..."
@@ -52,6 +53,7 @@ export const NewsLetterBuilderForm = ({
       <div className="flex flex-col gap-2">
         <label className="text-sm font-semibold">Newsletter Content</label>
         <textarea
+          aria-label="Newsletter Content"
           className="min-h-[180px] w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-slate-300"
           placeholder="Write your newsletter content here..."
           value={content}
@@ -65,6 +67,7 @@ export const NewsLetterBuilderForm = ({
             Action Label
           </label>
           <input
+            aria-label="Action Label"
             type="text"
             className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-slate-300"
             placeholder="e.g., View Details"
@@ -77,6 +80,7 @@ export const NewsLetterBuilderForm = ({
             Action URL
           </label>
           <input
+            aria-label="Action URL"
             type="url"
             className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-slate-300"
             placeholder="https://example.com"
@@ -109,6 +113,9 @@ export const NewsLetterBuilderForm = ({
       <div className="flex flex-col gap-2">
         <label className="text-sm font-semibold">Select Groups</label>
         <Select
+          inputId="recipient-groups"
+          aria-label="Select Groups"
+          getOptionValue={(option) => option.value.id}
           isMulti
           options={availableGroups.map((group) => ({
             value: group,

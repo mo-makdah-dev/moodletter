@@ -11,16 +11,17 @@ npm ci --no-audit --no-fund
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Open `http://127.0.0.1:5173`. No accounts, credentials, backend, Docker, PostgreSQL or Redis are needed. The initial application is empty; use synthetic recipients such as `Alex Example <alex@example.com>`.
+Open `http://127.0.0.1:5173`. No accounts, credentials, backend, Docker, PostgreSQL or Redis are needed. Open Campaigns and choose **Load synthetic demo** for deterministic fictional campaigns, recipients, groups and engagement. Existing browser data requires confirmation before replacement. An empty profile can also be used with synthetic recipients such as `Alex Example <alex@example.com>`.
 
 ## Existing workflows
 
-- **Builder `/`:** four themes, three color variants each, plain-text composition, live preview, group selection, reset and simulated send.
-- **Recipients `/recipients`:** create/edit/delete groups; add/remove members.
-- **Campaigns `/campaigns`:** newest-first history, per-recipient preview links, local open/click statistics and top leads.
+- **Builder `/`:** four themes, three color variants each, existing plain-text editor, live preview, group selection, draft save/reopen/edit and simulated send.
+- **Recipients `/recipients`:** group and member CRUD, existing-recipient assignment, search/filter and reserved example-domain validation.
+- **Campaigns `/campaigns`:** data-derived dashboard, status filters/search, edit/duplicate/delete, comparison and explicitly simulated statistics.
+- **Campaign details `/campaigns/:id`:** content preview and source-labelled synthetic engagement log.
 - **Recipient preview `/view/:id`:** display a campaign by recipient-link ID and record local opened/clicked flags.
 
-Groups and campaigns persist across reloads in the same browser and origin. Preview links are not shared server records. There is no real email delivery, rich-text editor, CSV import/export, authentication or remote analytics.
+Groups, saved drafts and campaigns persist across reloads in the same browser and origin. Save Draft before leaving the editor; unsaved fields are not autosaved. Version-0 campaigns migrate without deleting original records. Storage failures produce visible warnings. Preview links are not shared server records. There is no real email delivery, rich-text editor, CSV import/export, authentication or remote analytics.
 
 ## Stack and structure
 
@@ -59,8 +60,12 @@ An npm mirror does not provision Playwright browser binaries. An empty npm cache
 
 ## Documentation
 
+Working-app captures: [dashboard](docs/screenshots/dashboard.png), [mobile editor](docs/screenshots/builder-mobile.png), [recipient groups](docs/screenshots/recipients-mobile.png), and [campaign preview](docs/screenshots/campaign-preview.png). All contain synthetic data.
+
 - [Architecture, routes and data models](docs/ARCHITECTURE.md)
 - [Current functionality](docs/CURRENT_FUNCTIONALITY.md)
+- [Data models, migration and deterministic seed](docs/DATA_MODEL.md)
+- [Testing commands and workflow coverage](docs/TESTING.md)
 - [Local/offline development and verification](docs/OFFLINE_DEVELOPMENT.md)
 - [Known limitations and incomplete capabilities](docs/KNOWN_LIMITATIONS.md)
 - [Repository readiness and unresolved concerns](docs/REPOSITORY_READINESS.md)
@@ -69,7 +74,7 @@ An npm mirror does not provision Playwright browser binaries. An empty npm cache
 
 ## License and provenance
 
-Project code and original assets that the owner has the right to license are available under the [MIT license](LICENSE), added under the owner's authorization. Dependencies retain their original licenses; keep [third-party notices](public/third-party-notices.txt) beside distributed builds. The app serves these notices locally at `/third-party-notices.txt`.
+The original default branch has no project license, and this preparation preserves that status. The earlier unmerged preparation's MIT addition is removed from the proposed tree; no open-source license is added solely for evaluation eligibility. Package metadata is marked `UNLICENSED`, which does not grant redistribution rights or change dependency licenses. Dependencies retain their original licenses; keep [third-party notices](public/third-party-notices.txt) beside distributed builds. The app serves these notices locally at `/third-party-notices.txt`.
 
 Historical commit metadata contains a personal/work contact identity, and historical binary icons have undocumented provenance. Those concerns remain in the readiness report because this preparation does not rewrite history, fabricate ownership evidence or assert official Alignerr approval. The original public repository and development history remain available at [mo-makdah-dev/newsletter-fe](https://github.com/mo-makdah-dev/newsletter-fe).
 

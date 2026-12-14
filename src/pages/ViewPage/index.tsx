@@ -52,7 +52,8 @@ const ViewPage = () => {
 
   // Display the newsletter template with campaign data
   return (
-    <div className="flex h-full w-full">
+    <div className="min-h-screen w-full">
+      <p className="bg-amber-50 text-amber-900 p-3 text-center text-sm">Local simulated recipient preview. Opens and clicks are recorded only in this browser. No email was delivered.</p>
       <LetterTemplate
         mainColor={campaign.theme.mainColor}
         secondaryColor={campaign.theme.secondaryColor}

@@ -19,7 +19,9 @@ export const getTopLeads = (
 
   // Iterate through all campaigns and their links
   campaigns.forEach((campaign) => {
+    if (campaign.status !== "simulated") return;
     campaign.links.forEach((link: UserLink) => {
+      if (!link.opened && !link.ctaClicked) return;
       const email = link.userEmail;
       const currentStats = emailStats.get(email) || {
         totalClicks: 0,

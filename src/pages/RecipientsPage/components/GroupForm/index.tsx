@@ -17,6 +17,7 @@ export const GroupFormModal = ({ isOpen, onClose, group }: Props) => {
     name: "",
     description: "",
   });
+  const [error, setError] = useState("");
 
   // Initialize form data when group changes
   useEffect(() => {
@@ -45,10 +46,12 @@ export const GroupFormModal = ({ isOpen, onClose, group }: Props) => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formData.name.trim()) { setError("Enter a group name."); return; }
+    setError("");
 
     if (group) {
       // Update existing group
-      updateGroup(group.id, formData);
+      updateGroup(group.id, { name: formData.name.trim(), description: formData.description.trim() });
     } else {
       // Create new group
       addGroup({
@@ -75,6 +78,7 @@ export const GroupFormModal = ({ isOpen, onClose, group }: Props) => {
             {group ? "Edit Group" : "Create Group"}
           </h2>
           <button
+            aria-label="Close group form"
             onClick={onClose}
             className="text-gray-400 hover:text-gray-600 transition-colors"
           >
@@ -85,6 +89,7 @@ export const GroupFormModal = ({ isOpen, onClose, group }: Props) => {
         {/* Content */}
         <div className="p-6">
           <form onSubmit={handleSubmit} className="space-y-6">
+            {error && <p role="alert" className="text-red-700">{error}</p>}
             {/* Group Name */}
             <div>
               <label

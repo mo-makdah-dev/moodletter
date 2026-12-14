@@ -1,64 +1,79 @@
 # Application architecture
 
-MoodLetter is a client-only single-page application. Vite compiles React and TypeScript; Tailwind generates local CSS. There is no backend, network data layer, authentication, email transport, PostgreSQL or Redis requirement.
+MoodLetter is the existing client-only React/TypeScript newsletter application.
+The preparation extends its original builder, templates, routes, and Zustand
+stores. There is no backend, database, authentication, email transport, or AI
+product feature. Vite bundles all runtime code and Tailwind CSS locally.
 
-## Rendering and routes
-
-`src/main.tsx` creates a React StrictMode root and configures React Modal's application element. `App` renders `AppRouter`, which uses browser-history routes:
+## Routes
 
 | Route | Responsibility |
 | --- | --- |
-| `/` | Select one of four themes; compose and preview a newsletter; save a simulated campaign |
-| `/recipients` | Create, rename and delete groups; add and remove recipients |
-| `/campaigns` | Campaign history, per-recipient preview links, aggregate analytics and top leads |
-| `/view/:id` | Resolve a **recipient-link ID**, display its campaign and record opened/clicked booleans |
+| `/` | Four-theme picker, existing plain-text newsletter editor and live preview |
+| `/?campaign=<id>` | Reopen and edit a saved draft or simulated campaign |
+| `/recipients` | Group CRUD, recipient CRUD, membership assignment and search |
+| `/campaigns` | Data-derived dashboard, campaign lifecycle, filters and comparison |
+| `/campaigns/:id` | Details, content preview and explicitly synthetic event log |
+| `/view/:id` | Recipient-link preview recording unique local open/click events |
 | unmatched | Local 404 page |
 
-Builder, recipients and campaigns share `Layout`, `Navbar` and `SectionsBar`. Recipient previews have no navigation layout. Static hosting must fall back to `index.html` for unknown routes; the existing Vercel/Azure configuration provides host-specific routing. Neither host is needed for local execution.
+Shared application pages use `Layout` and `Navbar`. Recipient-link previews
+render separately with a local-simulation banner. Hosting must fall back to
+`index.html` for browser-history routes; Vite and the existing Vercel/Azure
+configurations do so. Those production services are not needed locally.
 
-## State flow and persistence
+## State and persistence
 
-Group forms call actions in `useGroupsStore`. The builder hook holds the unsaved draft and selected groups in React state. Its Send action creates a campaign and one recipient link for each user in each selected group, saves it immediately, then waits one second before navigating to campaigns. No mail is sent.
+`useNewsLetterBuilder` retains the existing React-state editing architecture.
+**Save Draft** persists incomplete composition with a required title. **Send**
+validates complete fields and snapshots the current unique email audience into
+a local simulated campaign. It never contacts an email service. Editing a
+simulated campaign preserves its audience and engagement; duplicating creates
+a draft with no engagement so a new version can be simulated separately.
 
-`useCampaignsStore` updates opened and CTA-clicked booleans. Analytics derive counts, percentages and top-ten lead rankings from those records. Repeated opens/clicks do not increment an event counter. Both stores use Zustand `persist` with JSON in localStorage:
+`useGroupsStore` retains groups with embedded member records. Membership is
+scoped to a group; selecting an existing member copies its identity into that
+group. Email addresses are normalized, duplicates within a group are rejected,
+and delivery deduplicates addresses across selected groups. Recipient names
+and emails are snapshotted for sent simulations.
 
-| Key | Payload |
-| --- | --- |
-| `groups-storage` | Zustand envelope containing `state.groups` and persistence version |
-| `campaigns-storage` | Zustand envelope containing `state.campaigns` and persistence version |
+Both stores use Zustand `persist` with the original `groups-storage` and
+`campaigns-storage` keys. Campaign version 1 migrates original version-0 records,
+removes the serialized React icon, and labels old tracking as legacy simulation.
+Stored collections receive structural checks. Invalid stored values are kept
+intact and writes to their key are blocked for the page lifetime. Storage
+unavailability/quota errors show a persistent warning; in-memory changes are not
+claimed as successfully persisted. See [DATA_MODEL.md](DATA_MODEL.md).
 
-Storage belongs to the browser profile and origin (scheme, host and port). A recipient link resolves only where that campaign's storage is present. There is no server-side sharing or synchronization. Unsaved draft state is lost on reload. Tests export and restore browser storage into a fresh context to check JSON rehydration.
+The deterministic seed lives in `src/data/synthetic.ts`. Loading it is an explicit
+UI action, with replacement confirmation when data already exists. It uses
+reserved example domains and labels its event source `demo-seed`. It never
+silently replaces an existing browser profile.
 
-## Data models
+## Analytics and isolation
 
-Actual interfaces are in `src/zustand/types.ts` and theme configuration in `src/pages/BuildPage/logic/types.ts`.
+Statistics derive from campaign/link data. Both open and click rates use
+simulated recipient count as denominator. A click implies an open. Unique
+open/click flags are accompanied by source-labelled events; repeated actions
+do not inflate unique engagement. Campaign comparison uses the same metric
+helper. Top leads exclude recipients with no interaction.
 
-| Model | Fields |
-| --- | --- |
-| `User` | `id`, `name`, `email` |
-| `Group` | `id`, `name`, `description`, `users: User[]` |
-| `UserLink` | `id`, `groupId`, `userId`, `userEmail`, `opened`, `ctaClicked` |
-| `EmailContent` | `title`, plain-text `content`, `actionUrl`, `actionLabel` |
-| `EmailTheme` | `mainColor`, `secondaryColor`, `textColor`, `icon: ReactNode` |
-| `Campaign` | `id`, ISO `createdAt`, `chosenTheme`, `email`, `theme`, `links: UserLink[]` |
+Assets, fonts and dependencies are local. No automatic remote requests,
+tracking pixels, APIs, SMTP, or hosted authentication exist. External CTA
+navigation is disabled by default. Explicit connected-mode opt-in remains
+available; leave it disabled for isolated sessions.
 
-UUIDs are generated locally. Campaigns snapshot content, colors and recipient email addresses. Names are looked up from current groups, so deleted recipients appear as “Deleted User”. `icon` is a legacy ReactNode field that is not a reliable JSON data model; preview rendering reconstructs icons from `chosenTheme`, so existing data remains readable without migrating the store.
-
-## Local isolation boundary
-
-Application dependencies and icon components are bundled locally. Fonts use the system stack. No automatic fetch, remote image, CDN, analytics, authentication or SMTP service is configured. External CTA navigation is disabled unless explicitly enabled through `VITE_ALLOW_EXTERNAL_LINKS=true`; local HTTP(S) destinations remain usable. Local click bookkeeping still runs when outbound navigation is disabled. This is a preview guard, not a security boundary for arbitrary user-authored content.
-
-## Repository layout
+## Folder structure
 
 ```text
-src/components/       Shared navigation, newsletter template and UI pieces
-src/navigation/       Browser router
-src/pages/            Builder, recipients, campaigns, recipient preview and 404
-src/zustand/          Types and persisted stores
-src/utils/            Date formatting and engagement aggregation
-public/               Original favicon and distributable dependency notices
-tests/                Synthetic Playwright workflows
-scripts/              Redacted repository audit and license-notice generation
-docs/                 Current behavior, setup, limitations and readiness evidence
-.github/workflows/    Linux verification
+src/pages/          Existing editor, recipients, campaigns, details and previews
+src/components/     Shared rendering, navigation and explicit demo-loading UI
+src/zustand/        Persisted models, lifecycle actions and storage diagnostics
+src/data/           Deterministic fictional dataset
+src/utils/          Analytics, validation, dates and lead aggregation
+public/             Original local SVG favicon and third-party notices
+scripts/            Redacted repository audit and dependency notice generation
+tests/              Playwright end-to-end and offline regression workflows
+docs/               Implemented behavior, models, limitations and verification
+.github/workflows/  Ubuntu 24.04 verification with complete Git history
 ```

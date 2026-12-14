@@ -1,17 +1,50 @@
-# Known limitations and incomplete functionality
+# Genuine limitations and unresolved concerns
 
-These were observed in the existing application or its data model. Preparation preserves the application and documents its actual scope; it does not add a backend or manufacture development tasks.
+These are implemented boundaries and observed limitations, not deliberately
+introduced defects or a proposed evaluation milestone list.
 
-- **Simulated delivery only.** Send creates browser-local records. No real email, scheduling, unsubscribe, bounce handling or provider integration is implemented. UI counts called “sent” refer to recipient-link records.
-- **Browser-local data.** No accounts, backend, shared persistence, backups, export/import, schema validation or robust storage/quota recovery exists. Storage clearing loses data. A different origin or browser cannot resolve a recipient link without the same campaign records.
-- **Plain-text composition.** The earlier README overstated rich-text editing and bulk import/export; those capabilities are absent. Unsaved drafts do not survive reload.
-- **Limited validation.** The builder checks nonempty strings, not semantic URL validity or nonempty recipient membership. Empty groups can produce campaigns with no recipient links. The add-user button checks trimmed strings rather than enforcing email format; duplicate addresses can be added, and membership across selected groups can produce duplicate campaign recipients.
-- **Edits and deletion.** Users cannot be edited in place. Campaigns cannot be edited/deleted through the UI. Removing groups/users does not cascade to campaign snapshots; names may display “Deleted User” while snapshotted email addresses remain in the browser.
-- **Analytics simulation.** Open/click flags are boolean per link. Repeated interactions are not counted as events. Top Leads includes zero-click entries. There is no verified real-delivery analytics or cross-device tracking.
-- **Legacy persisted theme shape.** `EmailTheme.icon` is a ReactNode saved alongside plain data; JSON does not preserve React element semantics. Rendering reconstructs icons from the theme name, so previews work, but the model remains imperfect.
-- **Accessibility and layout.** Some form controls lack associated labels, the clickable user-count area is not a keyboard button, and desktop-heavy fixed widths may constrain small screens. Preparation only supplies the missing React Modal root, list key and remove-recipient name needed for clean workflow verification; it does not redesign the UI.
-- **Outbound CTA behavior.** Off-origin navigation now requires explicit configuration, and local paths stay local. The preview guard does not validate arbitrary user content as a security product. Actual external destinations cannot work without internet.
-- **Testing scope.** No automated test suite existed at the baseline. Two browser regressions now cover core flows, rehydration and attempted outbound requests. They do not exhaustively cover every input, theme, viewport, browser or failure mode.
-- **Historical data and rights.** A personal/work-domain email identity remains in authentic commit metadata. Two old binary icons remain in history with unverified origin. No history rewrite was authorized. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- **Local simulation:** no email is sent; no scheduler, retries, unsubscribe,
+  bounce handling, transport, or server-side execution exists. Engagement is
+  explicitly synthetic/local and counts unique recipient interactions, not
+  repeated activity or verified delivery.
+- **Browser-local persistence:** one origin/profile owns its data. Clearing it
+  loses records; preview URLs do not share campaigns with an independent browser.
+  There is no backend, account isolation, cross-tab synchronization, import/export,
+  transaction across stores, or concurrent-edit conflict handling. Loading demo
+  data writes two storage keys, not one atomic database transaction.
+- **Failure recovery:** invalid records are kept read-only with a warning; quota
+  failures leave in-memory changes only. Manual recovery/backup through browser
+  tools is required. Structural checks are not a complete schema/security audit.
+- **Existing editor scope:** plain text and four configured themes, with three
+  colors each. No rich-text/HTML designer or user-managed template library.
+  Save Draft is explicit; unsaved changes can be lost on refresh, navigation,
+  reset or theme switching. No unsaved-change prompt is implemented.
+- **Recipient model:** members remain embedded per group. Editing one membership
+  does not propagate to other groups. Sent simulations intentionally retain their
+  original audience snapshots after member/group edits/deletion. Large datasets
+  require in-memory scans; there is no pagination or normalized central directory.
+- **Legacy data:** version-0 campaigns migrate from the original boolean tracking.
+  Event dates cannot be recovered and are labelled legacy simulation. Existing
+  browser data is neither uploaded nor automatically sanitized. Use a fresh
+  profile or explicitly load the synthetic dataset for demonstrations.
+- **Testing:** Chromium workflow coverage includes the implemented lifecycle,
+  migration, failure reporting, mobile checks and blocked internet egress. It
+  does not prove every browser/input/large dataset, permission configuration,
+  race condition or accessibility requirement. Actual RCS image is unverified.
+- **Provisioning:** npm mirrors do not supply Chromium/system libraries. The
+  pinned Playwright release is verified on Ubuntu 24.04 CI; provision compatible
+  browsers before isolation. No Docker workaround or production service is needed.
+- **Privacy:** one non-example author/committer email identity remains in authentic
+  original Git history. It is not printed in reports. No history rewrite or
+  force-push is authorized. Current fixtures and demo workflows are synthetic.
+- **Ownership:** original historical PNG/ICO assets have undocumented provenance.
+  Current assets no longer use them, but their Git objects remain. Source/asset
+  ownership and any employer/client rights cannot be proven from repository
+  control. No ownership declaration or official acceptance is fabricated.
+- **Licensing:** preserve the default branch's original absence of a project
+  license. The earlier unmerged MIT addition is removed from the proposed tree;
+  dependencies keep their licenses/notices. Private personal repositories do
+  not need an open-source license under the requirements supplied for this task.
 
-These leave meaningful work in data validation, persistence integrity, recipient lifecycle handling, accessibility and test coverage, without inventing a future product brief. Any actual new feature or architecture work is outside this preparation.
+Historical privacy and asset-rights concerns keep automatic merge blocked.
+Official evaluation approval must be obtained through Meridian.

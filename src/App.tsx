@@ -2,7 +2,7 @@ import { AppRouter } from "@/navigation/AppRouter";
 
 function App() {
   return (
-    <div className="w-[100vw] h-[100vh]">
+    <div className="w-full min-h-screen">
       <AppRouter />
     </div>
   );

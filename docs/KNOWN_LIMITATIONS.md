@@ -46,5 +46,10 @@ introduced defects or a proposed evaluation milestone list.
   dependencies keep their licenses/notices. Private personal repositories do
   not need an open-source license under the requirements supplied for this task.
 
-Historical privacy and asset-rights concerns keep automatic merge blocked.
+Historical metadata and old favicon objects are excluded from a current-tree
+source-only export. Historical favicon rights still need owner confirmation if
+the intake process requires full Git history; acceptance of a history-free ZIP
+has not been established. These historical findings are not new product changes
+or a claim that the current source contains those old assets. See the final
+readiness report for the exact verification and submission boundary.
 Official evaluation approval must be obtained through Meridian.

@@ -44,6 +44,16 @@ test selects the visible recipient label rather than relying on the old
 ambiguous option value. Screenshots and traces from a failed command are not
 treated as successful verification.
 
+The final post-merge correction synchronizes the history/palette regression
+with the destination's visible **Choose Your Mood** heading. Waiting only for
+the URL and then conditionally clicking the old editor's Back button raced React
+route rendering. Restored content/theme/color assertions remain unchanged.
+The corrected regression also passed ten consecutive executions without retries:
+
+```sh
+npm test -- --grep "browser history restores" --repeat-each=10
+```
+
 `audit:repository` scans tracked and untracked nonignored files, reachable blobs,
 commit messages and author/committer email metadata. It redacts values and reports
 categories, paths and object IDs. No heuristic scanner proves absence of all

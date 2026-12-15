@@ -190,9 +190,9 @@ test("browser history restores the saved campaign palette instead of the previou
   await card(page, "Next edition draft").getByRole("link", { name: "Edit", exact: true }).click();
   await page.getByRole("link", { name: "Builder", exact: true }).click();
   await expect(page).toHaveURL("/");
-  if (await page.getByRole("button", { name: "Back to Theme Selection" }).count()) {
-    await page.getByRole("button", { name: "Back to Theme Selection" }).click();
-  }
+  // The URL can update before React replaces the previous campaign editor.
+  // Wait for the destination screen rather than clicking a stale route's button.
+  await expect(page.getByRole("heading", { name: "Choose Your Mood", exact: true })).toBeVisible();
   await page.getByRole("button", { name: /Urgent/ }).click();
   await page.getByLabel("Newsletter Title", { exact: true }).fill("Unsaved urgent example");
   await page.goBack();

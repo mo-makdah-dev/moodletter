@@ -64,3 +64,7 @@ categories, paths and object IDs. No heuristic scanner proves absence of all
 secrets, confidentiality issues, or asset-rights problems; binary contents and
 unreachable objects require separate review. Required dependency copyright
 contacts are retained as attribution, not treated as recipient fixtures.
+
+## Synthetic URL-credential fixture
+
+One URL-validation regression uses deliberately fictitious URL userinfo on the reserved `example.com` domain. It verifies rejection of credential-bearing URLs. This fixture has no account behind it and is never used for authentication or real email delivery. The application requires no API keys, account passwords or production accounts.

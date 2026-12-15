@@ -87,7 +87,7 @@ npm run audit:repository
 
 All commands run from the root. The 13 browser tests use a production preview on port 4173, fresh contexts, one worker and no retries. They cover campaign/recipient workflows, persistence, storage failures, responsive layouts and blocked external network requests. On Linux provision Chromium libraries with `npx playwright install --with-deps chromium`. Provision browsers before restricting network access.
 
-The web package can also be run directly with `npm run dev --workspace @moodletter/web`. Install the workspace from the root so the single lockfile remains authoritative. See [testing](docs/TESTING.md) and the [engineering verification record](docs/ENGINEERING_VERIFICATION.md).
+The web package can also be run directly with `npm run dev --workspace @moodletter/web`. Install the workspace from the root so the single lockfile remains authoritative. See [testing](docs/TESTING.md) and the [engineering verification record](docs/ENGINEERING_VERIFICATION.md). Source ZIP exports honor `.gitattributes`, omitting agent configuration and GitHub workflow automation while keeping runnable application source, tests, configuration and legal notices.
 
 ## Local and offline operation
 

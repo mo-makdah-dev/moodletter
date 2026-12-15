@@ -4,3 +4,25 @@
 # Preserve upstream legal texts, including their original whitespace.
 apps/web/public/third-party-notices.txt -whitespace
 third_party/licenses/*.txt -whitespace
+
+# Repository automation and agent configuration are excluded from source exports.
+.github export-ignore
+.agents export-ignore
+.agent export-ignore
+.codex export-ignore
+.claude export-ignore
+.cursor export-ignore
+.continue export-ignore
+.opencode export-ignore
+.windsurf export-ignore
+.vscode export-ignore
+.idea export-ignore
+AGENTS.md export-ignore
+agents.md export-ignore
+AGENTS.*.md export-ignore
+SKILL.md export-ignore
+skill.md export-ignore
+CLAUDE.md export-ignore
+GEMINI.md export-ignore
+.cursorrules export-ignore
+.windsurfrules export-ignore

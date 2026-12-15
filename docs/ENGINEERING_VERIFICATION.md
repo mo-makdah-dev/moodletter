@@ -107,7 +107,7 @@ node -e "require('node:fs').mkdirSync('.verification/exports',{recursive:true})"
 git archive --format=zip --prefix=MoodLetter/ --output=.verification/exports/MoodLetter-source.zip main
 ```
 
-Check entries against the tracked tree and exclude Git history, local environment/IDE files, credentials, personal browser records, old favicon objects, node_modules, build/test output and temporary files. Preserve the root lockfile, workspace source/configuration, local assets, tests, documentation and legal notices. Record the source commit and SHA-256 in an external manifest.
+Check entries against the tracked tree after the repository-only `.gitattributes` export exclusions. Exclude agent instructions/skills, workflow automation, Git history, local environment/IDE files, credentials, personal browser records, old favicon objects, node_modules, build/test output and temporary files. Preserve the root lockfile, workspace source/configuration, local assets, tests, documentation and legal notices. Record the source commit and SHA-256 in an external manifest.
 
 Extract separately, then repeat installation, TypeScript, lint, production build and all 13 browser tests. The source application does not require Git; the history-audit command needs the original checkout. A clean current-source export excludes historical metadata/assets but does not establish permissions to redistribute the full historical repository.
 
@@ -135,3 +135,35 @@ source-archive verification are recorded with the maintenance PR and final
 artifact manifest. Source/tests and dependency versions remain unchanged.
 
 Observed post-change local results: clean locked installation (331 packages), TypeScript, lint, complete third-party notices (265 packages), production build and all 13 existing browser tests PASS (24.4 seconds). Root development startup returned HTTP 200; the MoodLetter title, exact synthetic seed, all four themes/twelve palettes and zero external requests/page errors were verified. The current-file, historical-text and commit-message portions of the redacted audit have no findings; historical binary/contact findings remain subject to the limits above. Application/test files and all dependency versions/integrity hashes are unchanged. All upstream notice bodies and the AI development disclosures were compared with the baseline and are unchanged.
+
+## Source distribution safety review
+
+The current source and normal local/published branch history were scanned offline
+with checksum-verified Gitleaks 8.30.1, default rules, full redaction and no inline
+allow-comment exceptions: zero credential findings in both scans. This checks
+credential signatures independently of active/expired status; it does not contact
+production accounts or prove absence of every possible secret.
+
+The reviewed tracked tree has no private environment files, logs, databases,
+private keys, agent instruction files or skills. The sole environment example
+contains the public boolean `VITE_ALLOW_EXTERNAL_LINKS=false`. Configuration
+uses local browser storage and static-host fallbacks; no production account or
+live API is required. The four demonstration recipients and all campaigns/events
+are explicitly synthetic. One intentionally fictitious URL-userinfo fixture is
+disclosed in [TESTING.md](TESTING.md#synthetic-url-credential-fixture).
+
+All five screenshots were visually inspected: only synthetic application data
+is visible, with no account/browser chrome. PNG text/EXIF metadata is absent.
+Required public copyright/author credits remain intact and are distinguished
+from private contact records. No customer records or employer/service-account
+configuration were found in the reviewed source; scanners cannot establish
+ownership, so the prior owner rights confirmation and historical asset limits
+remain relevant.
+
+Source archives honor `.gitattributes`: GitHub CI remains in the repository,
+while workflow automation and agent configuration are omitted from the upload
+package. Logs, local files and Git history remain outside the package. Each fresh
+archive is checked for forbidden paths, scanned again and independently built/
+tested under the pinned Node 22 runtime. Known tool findings are reviewed; any
+new upload warning still needs review before the upload is accepted. This record
+is engineering evidence, not an external validator's acceptance result.

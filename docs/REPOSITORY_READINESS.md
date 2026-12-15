@@ -132,6 +132,52 @@ not fabricate those permissions or modify the original development history.
 | Actual RCS image and official approval | UNVERIFIED | No access to official isolated runner or Meridian acceptance decision |
 | Backend, PostgreSQL, Redis, SMTP, Docker, GPU, audio | NOT APPLICABLE | Not required by this application |
 
+## Full-stack starting-codebase review
+
+The subsequent review starts from verified `main`
+`a3f2d612b0273e27b36e8f68a2363c0a3e226423`, whose
+[Linux workflow](https://github.com/mo-makdah-dev/newsletter-fe/actions/runs/49427711399)
+passed all steps and all 13 tests. Branch `codex/full-stack-readiness-docs`
+updates documentation only. Application, tests, dependencies, configuration and
+authentic history are preserved.
+
+The root frontend layout is retained: there is one runnable application and no
+second consumer of its browser-state types/utilities. Moving it to `apps/web`
+would change build/test/hosting paths without a present architectural benefit;
+an empty `packages/shared` would imply reuse that does not exist. See the
+[architecture decision](ARCHITECTURE.md#full-stack-direction-and-repository-structure-decision).
+No backend, API, database schema/migration, Redis service, queue, authentication,
+scheduler or speculative product feature is implemented. NestJS, PostgreSQL,
+TypeORM and Redis remain possible owner decisions, not a committed stack or
+selected evaluation milestones.
+
+Repeated local verification for this documentation review:
+
+| Check | Observed result |
+| --- | --- |
+| Locked installation | PASS — 330 packages with `npm ci --no-audit --no-fund` |
+| TypeScript, lint, notices and production build | PASS |
+| Existing browser tests | PASS — 13/13, 54.6 seconds; no test/assertion changes |
+| Development startup and rendering | PASS — HTTP 200; four themes and twelve palette choices; zero external requests/page errors |
+| Repository audit | No current-file, historical-text, credential-pattern or commit-message findings; historical binary provenance/contact metadata limits above remain |
+| Product/configuration scope | Unchanged; documentation only |
+
+Verification uses the supplied RCS V2 criteria. No accessible authoritative
+current policy was located to independently confirm the latest published rules.
+The official runner, intake format and approval remain unverified. Public/private
+eligibility and AI-assisted initial-development permission are supplied criteria,
+not an assertion of independently obtained official approval. Existing AI-tool
+disclosures and original commits remain intact.
+
+A fresh archive is generated from the final verified merged `main`, checked for
+excluded paths, then extracted into a separate directory for another clean
+installation, type/lint/build and 13-test run. Its actual commit, SHA-256, path,
+post-merge CI and extraction results are recorded in the local export manifest
+and final handoff, so the archive matches that final commit without a circular
+documentation-only commit to embed its own hash. Dependency and browser
+provisioning require setup access; covered runtime workflows require only the
+local server. No Docker, GPU, external account or backend service is required.
+
 ## Final merged verification
 
 - [PR #1](https://github.com/mo-makdah-dev/newsletter-fe/pull/1): merged original functional preparation at `9302a84b74e162c5e23f9e5b43c7b88041da9cac`.

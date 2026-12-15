@@ -3,6 +3,12 @@
 These are implemented boundaries and observed limitations, not deliberately
 introduced defects or a proposed evaluation milestone list.
 
+The full-stack direction is intentionally not implemented during preparation.
+The current frontend is independently functional. NestJS, PostgreSQL, TypeORM
+and Redis are possible later architectural choices, not dependencies or services
+present in this repository. Retaining the single-application layout avoids a
+premature workspace/shared-package split; see the architecture decision.
+
 - **Local simulation:** no email is sent; no scheduler, retries, unsubscribe,
   bounce handling, transport, or server-side execution exists. Engagement is
   explicitly synthetic/local and counts unique recipient interactions, not
@@ -34,8 +40,8 @@ introduced defects or a proposed evaluation milestone list.
 - **Provisioning:** npm mirrors do not supply Chromium/system libraries. The
   pinned Playwright release is verified on Ubuntu 24.04 CI; provision compatible
   browsers before isolation. No Docker workaround or production service is needed.
-- **Privacy:** one non-example author/committer email identity remains in authentic
-  original Git history. It is not printed in reports. No history rewrite or
+- **Privacy:** non-example author/committer contact metadata remains in authentic
+  Git history. Its values are not printed in reports. No history rewrite or
   force-push is authorized. Current fixtures and demo workflows are synthetic.
 - **Ownership:** original historical PNG/ICO assets have undocumented provenance.
   Current assets no longer use them, but their Git objects remain. Source/asset

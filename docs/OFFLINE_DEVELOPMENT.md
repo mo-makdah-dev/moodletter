@@ -4,8 +4,11 @@
 
 Run all commands from the workspace root; the frontend lives in `apps/web`.
 
-Use Node.js 24.11.0 (`.nvmrc`) and npm. The package engine also permits supported
-Node 20.19+/22.12+ versions; not every permitted release is tested. The application
+Use Node.js 22.24.0 LTS (the exact `.nvmrc` pin) and its bundled npm. Both
+workspace package engines require Node 22 (`>=22.13.0 <23`); this floor covers
+the existing locked tooling. Ubuntu CI verifies the exact pin before installation.
+On nvm-windows use `nvm install 22.24.0` then `nvm use 22.24.0`; other nvm
+installations can use `nvm install` then `nvm use` at the root. The application
 needs no Docker, GPU, audio, database, worker service, SMTP, account, or production data.
 
 Before entering an isolated session, use the available npm registry/mirror:

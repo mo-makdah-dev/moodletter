@@ -21,10 +21,10 @@ A personal newsletter management platform for creating campaigns, managing audie
 | Frontend | React, TypeScript, Vite, Tailwind CSS, Zustand and React Router | Implemented |
 | Automated verification | Playwright, TypeScript and ESLint | Implemented |
 | Backend | NestJS and TypeScript | Planned; no server or API exists |
-| Database | PostgreSQL and TypeORM | Planned; no database, schema or migration exists |
+| Database | PostgreSQL and Prisma | Planned; no database, schema or migration exists |
 | Scheduling and delivery processing | Custom PostgreSQL-backed engine and independent TypeScript workers | Planned; no engine or workers exist |
 
-The planned backend uses NestJS, PostgreSQL and TypeORM with a custom database-backed engine and local simulated delivery. Concurrency, leases, crash recovery, idempotent recording, retries, cancellation, rate limits and reconciliation remain unresolved future engineering problems. No detailed implementation or performance guarantee is selected. See [planned engineering properties](docs/ARCHITECTURE.md#unresolved-scheduling-and-delivery-problems).
+The planned backend uses NestJS, PostgreSQL and Prisma with a custom database-backed engine and local simulated delivery. Concurrency, leases, crash recovery, idempotent recording, retries, cancellation, rate limits and reconciliation remain unresolved future engineering problems. No detailed implementation or performance guarantee is selected. See [planned engineering properties](docs/ARCHITECTURE.md#unresolved-scheduling-and-delivery-problems).
 
 The root npm workspace contains the independently runnable web application. Future backend and shared packages can be added when implemented; no empty backend or shared-package placeholders are present. Planned services are not dependencies and are not required for current development. See [architecture](docs/ARCHITECTURE.md).
 
@@ -49,7 +49,7 @@ package-lock.json      Locked workspace dependencies
 
 ## Installation and development
 
-Use Node.js **24.11.0** (`.nvmrc`) and npm. From the repository root:
+Use Node.js **22.24.0 LTS** (pinned in `.nvmrc`) and its bundled npm. Root and web package engines target Node 22 (`>=22.13.0 <23`), matching the locked tooling requirements. Local verification and Ubuntu CI use the exact pin. With nvm installed, run `nvm install` and `nvm use` from the root; on nvm-windows use `nvm install 22.24.0` and `nvm use 22.24.0`. Then run:
 
 ```sh
 npm ci

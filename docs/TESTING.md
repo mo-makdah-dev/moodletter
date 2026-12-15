@@ -1,6 +1,9 @@
 # Verification and regression tests
 
-Use the exact locked dependencies and provision Chromium before isolation.
+Use Node.js **22.24.0 LTS** from `.nvmrc` and the exact locked dependencies.
+Both workspace packages declare `>=22.13.0 <23`; the GitHub workflow selects
+the pin and checks the executing version before installation. Provision Chromium
+before isolation. Confirm `node --version` prints `v22.24.0` before running:
 
 ```sh
 npm ci --no-audit --no-fund

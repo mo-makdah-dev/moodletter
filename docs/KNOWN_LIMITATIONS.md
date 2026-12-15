@@ -1,6 +1,6 @@
 # Current architectural limitations
 
-The working web application is in `apps/web`. NestJS/TypeScript, PostgreSQL/TypeORM, a custom PostgreSQL-backed scheduling/delivery engine and independent TypeScript workers are planned components; none is currently implemented or required. Future processing targets local simulated delivery. These limitations describe actual behavior.
+The working web application is in `apps/web`. NestJS/TypeScript, PostgreSQL/Prisma, a custom PostgreSQL-backed scheduling/delivery engine and independent TypeScript workers are planned components; none is currently implemented or required. Future processing targets local simulated delivery. These limitations describe actual behavior.
 
 - **Local simulation:** no email is sent; no scheduler, retries, unsubscribe,
   bounce handling, transport, or server-side execution exists. Engagement is

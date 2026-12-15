@@ -12,10 +12,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - name: Use Node.js 22 LTS
+        uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Verify pinned Node.js 22 runtime
+        run: |
+          node --version
+          npm --version
+          node -e "const fs = require('node:fs'); const expected = fs.readFileSync('.nvmrc', 'utf8').trim(); if (process.versions.node !== expected || !expected.startsWith('22.')) throw new Error('Node.js 22 pin mismatch');"
       - run: npm ci --no-audit --no-fund
       - run: npm run check
       - run: npm run lint

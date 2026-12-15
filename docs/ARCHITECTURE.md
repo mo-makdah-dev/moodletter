@@ -97,7 +97,7 @@ application because no cross-application contract has been implemented.
 | Area | Implemented | Planned |
 | --- | --- | --- |
 | Frontend | React, TypeScript, Vite, Tailwind CSS, Zustand, React Router | Continue as the web workspace |
-| Persistence | Origin-scoped localStorage and browser migration | PostgreSQL with TypeORM |
+| Persistence | Origin-scoped localStorage and browser migration | PostgreSQL with Prisma |
 | Backend | None; local campaign simulation only | NestJS with TypeScript |
 | Scheduling and delivery | None | Custom PostgreSQL-backed engine, independent TypeScript workers and local simulation |
 | Verification | Playwright, TypeScript, ESLint, Ubuntu CI | Maintain automated application verification |
@@ -113,7 +113,7 @@ workspace commands. No database, worker service, Docker or external API is requi
 
 ## Unresolved scheduling and delivery problems
 
-The confirmed future direction uses NestJS, PostgreSQL and TypeORM with a
+The confirmed future direction uses NestJS, PostgreSQL and Prisma with a
 custom PostgreSQL-backed scheduling/delivery engine and independent TypeScript
 worker processes. All delivery processing targets a local simulation. These
 components do not exist in the current application, and no new runtime
@@ -126,7 +126,7 @@ future components. Dotted arrows describe planned integration only.
 flowchart LR
   Web["Web application - implemented"] --> Storage["Browser localStorage - implemented"]
   Web -. planned .-> API["NestJS backend - planned"]
-  API -. planned .-> DB["PostgreSQL / TypeORM - planned"]
+  API -. planned .-> DB["PostgreSQL / Prisma - planned"]
   Workers["Independent TypeScript workers - planned"] -. planned .-> DB
   Workers -. planned .-> Simulation["Local delivery simulation - planned"]
 ```
@@ -149,7 +149,7 @@ flowchart LR
 | Event aggregation | How should derived statistics account for repeated processing and stored events? |
 
 These are open engineering problems, not completed capabilities or a selected
-implementation. No database schema, TypeORM entity, SQL locking algorithm,
+implementation. No database schema, Prisma model, SQL locking algorithm,
 lease duration, retry formula, worker protocol, API contract, benchmark or
 supported throughput is chosen here. No future backend test or failure-injection
 infrastructure is implemented.

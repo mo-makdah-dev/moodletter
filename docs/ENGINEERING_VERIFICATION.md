@@ -2,13 +2,46 @@
 
 Review date: 2026-12-14. This record distinguishes observed results, retained failures and unresolved technical/provenance limits.
 
-## Scope of the workspace change
+Current development and verification target Node.js **22.24.0 LTS** from
+`.nvmrc`. The root and web engines declare `>=22.13.0 <23`. Earlier results
+below are retained as historical evidence, not current runtime setup guidance.
+
+## Node.js 22 runtime verification
+
+Baseline: `b46a6c66f993e8a454f084b85bfdb031766459b8`.
+The current pin is Node.js **22.24.0 LTS**, with bundled npm **10.9.9**.
+Both project package engines target `>=22.13.0 <23`, covering the existing
+locked tooling. CI selects `.nvmrc` and checks the actual version before
+installation. The Windows verification uses the official portable Node
+distribution, checked against its published SHA-256.
+
+| Node 22 local verification | Observed result |
+| --- | --- |
+| Clean locked installation | PASS using npm 10.9.9 |
+| TypeScript, lint, notices and production build | PASS |
+| Existing browser suite | PASS — all 13 tests, 46.3 seconds, no retries/assertion changes |
+| Root development startup | PASS — HTTP 200 and MoodLetter title |
+| Synthetic data and themes | PASS — original seed counts, four themes and twelve palettes |
+| Offline runtime | PASS — zero external requests and browser page errors in covered workflows |
+| Source and attribution preservation | Application/tests, dependency versions/integrities, MIT license, all dependency notices and AI disclosures unchanged |
+
+The planned backend ORM is Prisma, replacing the earlier proposal in current
+documentation. NestJS, PostgreSQL, the custom PostgreSQL-backed scheduler and
+delivery engine, independent TypeScript workers and local simulated delivery
+remain planned only. No ORM package, schema, migration, scheduler, worker or
+additional product functionality is introduced.
+
+The final main CI and independently extracted source ZIP are verified under
+the same exact Node pin and recorded at handoff and in the export manifest.
+Current maintenance is pushed directly to main and the source ZIP is refreshed.
+
+## Historical scope of the workspace change
 
 The baseline is `a0e1aab75e9e36475e8de15f5bd5ccc598859b2c`, whose [Ubuntu workflow](https://github.com/mo-makdah-dev/moodletter/actions/runs/49430667882) passed all steps and all 13 browser tests.
 
 The repository is renamed MoodLetter and its web application moves to `apps/web`. Root npm workspace commands, TypeScript/ESLint projects, Vite environment handling, host output paths, notice generation and documentation follow that move. Application modules and all 13 tests retain their behavior and assertions. The browser document title follows the project name. No backend or new product feature is implemented.
 
-The confirmed planned direction is NestJS/TypeScript, PostgreSQL/TypeORM and a custom PostgreSQL-backed scheduling/delivery engine with independent TypeScript workers and local simulated delivery. These components are documented only; no service, dependency, schema, migration, worker or empty backend package is added.
+The confirmed planned direction is NestJS/TypeScript, PostgreSQL/Prisma and a custom PostgreSQL-backed scheduling/delivery engine with independent TypeScript workers and local simulated delivery. These components are documented only; no service, dependency, schema, migration, worker or empty backend package is added.
 
 ## Verification procedure
 
@@ -27,9 +60,9 @@ npm test
 
 Also start the root development command, check HTTP/rendered functionality, and exercise all four themes and twelve palette choices with external requests blocked. The deterministic seed contains two groups, four unique fictional recipients, three campaigns and six synthetic events. Existing workflow tests verify the stored counts, lifecycle, persistence, migration, errors, mobile layouts and absence of attempted external egress/page errors.
 
-The workspace-specific execution results are recorded with the change's pull request and final source-package manifest. A check is called successful only after its actual process completes successfully. The final merged commit and workflow are recorded at handoff; the report cannot embed its own commit hash without another documentation-only revision.
+The historical workspace-specific results are recorded with that change's review and source-package manifest. Subsequent maintenance is committed directly to main, with a refreshed source ZIP after each repository update. A check is called successful only after its actual process completes successfully. The final merged commit and workflow are recorded at handoff; the report cannot embed its own commit hash without another documentation-only revision.
 
-Observed local workspace results (Node.js 24.11.0, Windows):
+Historical local workspace results before the Node 22 pin (Node.js 24.11.0, Windows):
 
 | Check | Result |
 | --- | --- |
@@ -87,8 +120,8 @@ confirmed the necessary rights and approved the copyright notice
 are not relicensed. Historical asset provenance remains unverified; those
 objects and Git contact metadata stay outside the current-source ZIP.
 
-The owner also confirmed the custom PostgreSQL-backed scheduling/delivery
-engine direction with NestJS/TypeScript, PostgreSQL/TypeORM, independent
+The current confirmed custom PostgreSQL-backed scheduling/delivery
+engine direction uses NestJS/TypeScript, PostgreSQL/Prisma, independent
 TypeScript workers and local simulated delivery. Architecture documentation
 records the unresolved problems and possible future verification properties,
 including the distinction between controlled database recording and external

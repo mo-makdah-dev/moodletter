@@ -1,5 +1,11 @@
 # Implemented functionality
 
+This is the functional frontend starting point for a potential full-stack
+newsletter platform. Every capability below runs in the existing web application
+and browser storage. There is no API, database, Redis service or backend process.
+The architectural direction and intentionally retained layout are documented in
+[ARCHITECTURE.md](ARCHITECTURE.md#full-stack-direction-and-repository-structure-decision).
+
 ## Dashboard and campaigns
 
 Campaigns displays stored campaign totals, group/unique-recipient counts, draft

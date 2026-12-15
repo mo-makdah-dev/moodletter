@@ -1,6 +1,7 @@
 # Application architecture
 
-MoodLetter is the existing client-only React/TypeScript newsletter application.
+MoodLetter is a functional frontend-based newsletter platform intended for future
+full-stack development. Its implemented application is client-only React/TypeScript.
 The preparation extends its original builder, templates, routes, and Zustand
 stores. There is no backend, database, authentication, email transport, or AI
 product feature. Vite bundles all runtime code and Tailwind CSS locally.
@@ -83,3 +84,41 @@ tests/              Playwright end-to-end and offline regression workflows
 docs/               Implemented behavior, models, limitations and verification
 .github/workflows/  Ubuntu 24.04 verification with complete Git history
 ```
+
+## Full-stack direction and repository structure decision
+
+**Decision: retain the current single-application structure.** The root package
+is independently installable, runnable, buildable and testable. It already has
+separate application source, tests, documentation and verification scripts.
+There is no implemented second application or independently consumed package.
+
+Moving this application into `apps/web` now would require changing Vite entry
+paths, TypeScript/ESLint projects, test startup, hosting and CI configuration
+without providing isolation between two actual applications. The current
+store types describe browser state, and some utilities depend on browser
+origins or display concerns. No server contract has been selected. Moving them
+into `packages/shared` would imply cross-application reuse that does not yet
+exist. No empty `apps/api`, shared-package scaffold, API adapter stub or database
+placeholder is created.
+
+The current boundaries are usable for later full-stack work: page components
+render the UI, Zustand stores own browser-local actions/state, and persistence
+is isolated in `src/zustand/storage.ts`. These are current frontend boundaries,
+not an implemented service or database layer. A later repository-layout change
+can be evaluated when a real backend or shared contract supplies a concrete
+reason for one; this is not a selected evaluation milestone.
+
+| Area | Implemented now | Potential direction, not implemented or committed |
+| --- | --- | --- |
+| User interface | React, TypeScript, Vite, Tailwind, React Router | Retain the functional frontend while subsequent architectural decisions are made |
+| State and persistence | Zustand and origin-scoped browser localStorage | Server-backed persistence would require a deliberate future design and data transition |
+| Server | None; campaign delivery and events are local simulations | NestJS is a possible framework named by the owner, not a selected dependency |
+| Database / ORM | None; no schemas or migrations | PostgreSQL and TypeORM are possible future choices |
+| Redis | None | Optional future choice only if an actual requirement justifies it |
+| Shared package | None; current TypeScript models/utilities are frontend-owned | Extract only a genuinely shared contract or utility when there is another consumer |
+
+REST/GraphQL APIs, server authentication, multi-user behavior, WebSockets,
+background queues, scheduling, server-side analytics and email infrastructure
+are not implemented. These are scope boundaries, not deliberately introduced
+defects or requirements being claimed as completed. No backend stack, milestone
+sequence, personal motivation or evaluation proposal is chosen by this report.

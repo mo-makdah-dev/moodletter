@@ -2,6 +2,12 @@
 
 An existing React/TypeScript application for composing themed newsletters, managing recipient groups and exploring simulated campaign engagement. All application data stays in this browser's localStorage. **Send saves a local campaign; it does not deliver email.**
 
+MoodLetter is a functional frontend-based newsletter platform intended for future
+full-stack development. No backend or database is implemented. The existing
+single-application structure is retained; the [architecture decision](docs/ARCHITECTURE.md#full-stack-direction-and-repository-structure-decision)
+explains why a workspace split is deferred until a real second application or
+shared contract exists. Possible backend technologies remain undecided.
+
 ## Local quick start
 
 Use Node.js 24.11.0 (`.nvmrc`) and npm. Install dependencies through the available npm registry/mirror during environment setup:

@@ -8,7 +8,7 @@ The baseline is `a0e1aab75e9e36475e8de15f5bd5ccc598859b2c`, whose [Ubuntu workfl
 
 The repository is renamed MoodLetter and its web application moves to `apps/web`. Root npm workspace commands, TypeScript/ESLint projects, Vite environment handling, host output paths, notice generation and documentation follow that move. Application modules and all 13 tests retain their behavior and assertions. The browser document title follows the project name. No backend or new product feature is implemented.
 
-The planned stack is NestJS/TypeScript, PostgreSQL/TypeORM and Redis/BullMQ. Those components are documented only; no service, dependency, schema, migration, worker or empty backend package is added.
+The confirmed planned direction is NestJS/TypeScript, PostgreSQL/TypeORM and a custom PostgreSQL-backed scheduling/delivery engine with independent TypeScript workers and local simulated delivery. These components are documented only; no service, dependency, schema, migration, worker or empty backend package is added.
 
 ## Verification procedure
 
@@ -77,3 +77,28 @@ git archive --format=zip --prefix=MoodLetter/ --output=.verification/exports/Moo
 Check entries against the tracked tree and exclude Git history, local environment/IDE files, credentials, personal browser records, old favicon objects, node_modules, build/test output and temporary files. Preserve the root lockfile, workspace source/configuration, local assets, tests, documentation and legal notices. Record the source commit and SHA-256 in an external manifest.
 
 Extract separately, then repeat installation, TypeScript, lint, production build and all 13 browser tests. The source application does not require Git; the history-audit command needs the original checkout. A clean current-source export excludes historical metadata/assets but does not establish permissions to redistribute the full historical repository.
+
+## Licensing and architecture alignment
+
+Baseline: `4664c42ca125f3f901b5e1278d6bf4badc2c79c3`.
+The owner explicitly authorized MIT for the current original source/assets,
+confirmed the necessary rights and approved the copyright notice
+`2026 mo-makdah-dev`. Third-party legal texts and historical PNG/ICO assets
+are not relicensed. Historical asset provenance remains unverified; those
+objects and Git contact metadata stay outside the current-source ZIP.
+
+The owner also confirmed the custom PostgreSQL-backed scheduling/delivery
+engine direction with NestJS/TypeScript, PostgreSQL/TypeORM, independent
+TypeScript workers and local simulated delivery. Architecture documentation
+records the unresolved problems and possible future verification properties,
+including the distinction between controlled database recording and external
+email delivery. No backend, additional frontend/product feature, schema,
+migration, entity, worker, endpoint, queue, scaffold or future test is implemented.
+
+The independent baseline suite passed 13/13 in 24.3 seconds after a clean
+331-package installation; TypeScript, lint, notices, build and the redacted
+repository audit passed. Post-change results, final merged CI and the fresh
+source-archive verification are recorded with the maintenance PR and final
+artifact manifest. Source/tests and dependency versions remain unchanged.
+
+Observed post-change local results: clean locked installation (331 packages), TypeScript, lint, complete third-party notices (265 packages), production build and all 13 existing browser tests PASS (24.4 seconds). Root development startup returned HTTP 200; the MoodLetter title, exact synthetic seed, all four themes/twelve palettes and zero external requests/page errors were verified. The current-file, historical-text and commit-message portions of the redacted audit have no findings; historical binary/contact findings remain subject to the limits above. Application/test files and all dependency versions/integrity hashes are unchanged. All upstream notice bodies and the AI development disclosures were compared with the baseline and are unchanged.

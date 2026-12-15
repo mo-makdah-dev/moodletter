@@ -1,6 +1,6 @@
 # Upstream license supplements
 
-Some npm tarballs omit a standalone license file. These unmodified upstream texts supplement the installed packages; they retain their upstream licenses independently of the unlicensed project.
+Some npm tarballs omit a standalone license file. These unmodified upstream texts supplement the installed packages; they retain their upstream licenses independently of the MIT-licensed original MoodLetter source.
 
 | File | Installed package | Source inspected on 2026-12-13 |
 | --- | --- | --- |

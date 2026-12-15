@@ -8,7 +8,7 @@ const inventory = ['# Locked dependency licenses', '',
   '| Package | Version | Declared license | Scope |', '| --- | --- | --- | --- |'];
 const notices = ['THIRD-PARTY NOTICES', '',
   'These are the unmodified license and notice files from installed npm dependencies.',
-  'They retain their original licenses independently of the unlicensed project. Some tools have weak copyleft or data-attribution licenses.',
+  'They retain their original licenses independently of the MIT-licensed original MoodLetter source. Some tools have weak copyleft or data-attribution licenses.',
   'Optional packages vary by operating system; regenerate this file on the distribution platform.', ''];
 let installed = 0;
 const missing = [];

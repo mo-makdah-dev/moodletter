@@ -1,6 +1,6 @@
 # MoodLetter
 
-A personal newsletter management platform for creating campaigns, managing audiences, designing newsletters and tracking campaign engagement. MoodLetter is being developed toward a full-stack architecture; the current working application runs locally in the browser.
+A personal newsletter management platform for creating campaigns, managing audiences, designing newsletters and tracking campaign engagement. MoodLetter is being developed toward a full-stack architecture with a planned focus on reliable campaign scheduling and locally simulated delivery processing. The current working application runs locally in the browser.
 
 ## Existing functionality
 
@@ -22,7 +22,9 @@ A personal newsletter management platform for creating campaigns, managing audie
 | Automated verification | Playwright, TypeScript and ESLint | Implemented |
 | Backend | NestJS and TypeScript | Planned; no server or API exists |
 | Database | PostgreSQL and TypeORM | Planned; no database, schema or migration exists |
-| Background processing | Redis and BullMQ | Planned; no worker, queue or scheduler exists |
+| Scheduling and delivery processing | Custom PostgreSQL-backed engine and independent TypeScript workers | Planned; no engine or workers exist |
+
+The planned backend uses NestJS, PostgreSQL and TypeORM with a custom database-backed engine and local simulated delivery. Concurrency, leases, crash recovery, idempotent recording, retries, cancellation, rate limits and reconciliation remain unresolved future engineering problems. No detailed implementation or performance guarantee is selected. See [planned engineering properties](docs/ARCHITECTURE.md#unresolved-scheduling-and-delivery-problems).
 
 The root npm workspace contains the independently runnable web application. Future backend and shared packages can be added when implemented; no empty backend or shared-package placeholders are present. Planned services are not dependencies and are not required for current development. See [architecture](docs/ARCHITECTURE.md).
 
@@ -60,7 +62,7 @@ Open the local address printed by Vite (normally `http://localhost:5173`). For a
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Open Campaigns and choose **Load synthetic demo** for fictional recipients, groups, campaigns and engagement. Replacing existing browser data requires confirmation. No account, credentials, PostgreSQL, Redis, Docker or external service is required.
+Open Campaigns and choose **Load synthetic demo** for fictional recipients, groups, campaigns and engagement. Replacing existing browser data requires confirmation. No account, credentials, database, worker service, Docker or external API is required.
 
 Build and preview production output:
 
@@ -108,9 +110,9 @@ The implemented application has browser-local persistence and simulated delivery
 
 ## Licensing and development provenance
 
-The current project has no open-source license and package metadata is `UNLICENSED`. This grants no redistribution rights and does not change dependency licenses. Preserve the [third-party notices](apps/web/public/third-party-notices.txt), served locally at `/third-party-notices.txt`, with distributed builds.
+The current original MoodLetter source, documentation and original assets are released under the [MIT License](LICENSE), with copyright attributed to `2026 mo-makdah-dev`, following the owner's authorization and confirmation of the necessary rights. Third-party code/materials retain their own licenses and are not relicensed by the project LICENSE. Include the project LICENSE with source/build distributions and preserve the [third-party notices](apps/web/public/third-party-notices.txt), served locally at `/third-party-notices.txt`, with distributed builds.
 
-Authentic development history is preserved at [mo-makdah-dev/moodletter](https://github.com/mo-makdah-dev/moodletter). Historical commit contact metadata and old PNG/ICO favicon objects remain in Git history. The old assets are not used or included in current-tree source exports; their redistribution provenance is unverified. See [licensing and asset provenance](docs/THIRD_PARTY_NOTICES.md). No ownership evidence is fabricated.
+Authentic development history is preserved at [mo-makdah-dev/moodletter](https://github.com/mo-makdah-dev/moodletter). Historical commit contact metadata and old PNG/ICO favicon objects remain in Git history. The old assets are not used or included in current-tree source exports; their redistribution provenance is unverified, and they are excluded from this MIT grant. See [licensing and asset provenance](docs/THIRD_PARTY_NOTICES.md). No ownership evidence is fabricated.
 
 ## AI development tools — original disclosure retained
 

@@ -6,7 +6,7 @@ Run all commands from the workspace root; the frontend lives in `apps/web`.
 
 Use Node.js 24.11.0 (`.nvmrc`) and npm. The package engine also permits supported
 Node 20.19+/22.12+ versions; not every permitted release is tested. The application
-needs no Docker, GPU, audio, PostgreSQL, Redis, SMTP, account, or production data.
+needs no Docker, GPU, audio, database, worker service, SMTP, account, or production data.
 
 Before entering an isolated session, use the available npm registry/mirror:
 

@@ -1,6 +1,6 @@
 # Implemented functionality
 
-MoodLetter currently implements the newsletter platform through its web workspace and browser storage. The planned NestJS, PostgreSQL/TypeORM and Redis/BullMQ components are not implemented. See [architecture](ARCHITECTURE.md#workspace-and-planned-architecture).
+MoodLetter currently implements the newsletter platform through its web workspace and browser storage. The planned NestJS, PostgreSQL/TypeORM, custom scheduling/delivery engine and independent TypeScript workers are not implemented. Future delivery processing targets local simulation; no external email transport is introduced. See [architecture](ARCHITECTURE.md#workspace-and-planned-architecture).
 
 ## Dashboard and campaigns
 

@@ -1,6 +1,6 @@
 # Current architectural limitations
 
-The working web application is in `apps/web`. NestJS/TypeScript, PostgreSQL/TypeORM and Redis/BullMQ are planned components; none is currently implemented or required. These limitations describe actual behavior.
+The working web application is in `apps/web`. NestJS/TypeScript, PostgreSQL/TypeORM, a custom PostgreSQL-backed scheduling/delivery engine and independent TypeScript workers are planned components; none is currently implemented or required. Future processing targets local simulated delivery. These limitations describe actual behavior.
 
 - **Local simulation:** no email is sent; no scheduler, retries, unsubscribe,
   bounce handling, transport, or server-side execution exists. Engagement is
@@ -40,6 +40,6 @@ The working web application is in `apps/web`. NestJS/TypeScript, PostgreSQL/Type
   Current assets no longer use them, but their Git objects remain. Source/asset
   ownership and any employer/client rights cannot be proven from repository
   control. No ownership declaration is fabricated.
-- **Licensing:** the current project is `UNLICENSED` and has no open-source license. Historical license files remain in Git history; dependencies retain their original licenses and notices.
+- **Licensing:** current original source/documentation/assets are MIT-licensed following owner authorization and confirmation of rights. Third-party materials retain their original licenses/notices. Historical PNG/ICO assets with unverified provenance are excluded from the grant; authentic historical license files and metadata remain unchanged.
 
 Historical contact metadata and old favicon objects are excluded from a current-tree source export. Distributing full Git history still requires evidence of rights to the old assets. A source export does not grant those permissions. See [engineering verification](ENGINEERING_VERIFICATION.md) and [asset provenance](THIRD_PARTY_NOTICES.md).

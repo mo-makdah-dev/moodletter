@@ -14,8 +14,9 @@ remain in its ancestry. Visibility remains public and package licensing remains
 This final pass changes a browser-test synchronization point and readiness
 records only. There are no changes to product source, dependencies, application
 architecture, data models, editor features, analytics, delivery or scheduling.
-Final correction branch: `codex/final-readiness-check`. Its merge and default-
-branch CI evidence will be recorded after execution.
+Final correction branch: `codex/final-readiness-check`. [PR #2](https://github.com/mo-makdah-dev/newsletter-fe/pull/2)
+is merged at `df983142419c817e6ce244489d09b83e3cdfd748`; its default-branch CI
+passes. This subsequent documentation-only update records those observed results.
 
 ## Failed post-merge CI: actual cause and correction
 
@@ -53,7 +54,8 @@ Executed locally on Windows, Node 24.11.0:
 | Current-tree privacy/credentials | PASS within stated scan limits — no private recipient/contact records, production secrets or credential-pattern findings |
 | Authentic history | PASS — original-head ancestry and Git object integrity; no rewrite or force-push |
 | Current product/dependency changes | None — diff of `src/`, `package.json` and `package-lock.json` against merged baseline is empty |
-| Linux / final main CI | Pending the final correction PR and post-merge run; actual outcomes recorded below |
+| Linux / merged main CI | PASS — [main run 49426955680](https://github.com/mo-makdah-dev/newsletter-fe/actions/runs/49426955680), all steps including all 13 tests |
+| Independently extracted source | PASS — clean install, types, lint, build and all 13 tests without a `.git` directory |
 
 One clean-install attempt encountered a Windows native-module file lock from
 the temporary dev server left by earlier work. Stopping that exact server allowed
@@ -97,8 +99,11 @@ This packages only the tracked current tree: no `.git` directory, commit
 messages, author metadata, old favicon objects, local browser data, private `.env`,
 node_modules, build output, test artifacts or local verification logs. It retains
 the application, tests, lockfile, original local SVG, synthetic fixtures,
-documentation and required third-party notices. Export integrity and contents
-will be checked after the final main merge. The original repository is untouched.
+documentation and required third-party notices. The candidate export's contents
+were checked: no excluded paths were present. Its extracted application passed
+clean installation, type checking, lint, production build and all 13 browser tests
+(1.4 minutes). Its tracked tree is identical to the correction merge; final
+source packaging regenerates from the final main revision. The original repository is untouched.
 The Git-history audit command requires the original checkout; application build,
 type checks, lint and browser tests do not require Git history.
 
@@ -129,8 +134,23 @@ not fabricate those permissions or modify the original development history.
 
 ## Final merged verification
 
-Pending execution of the final correction PR, its post-merge workflow and the
-source-export integrity check. No pending or unexecuted check is counted as passed.
+- [PR #1](https://github.com/mo-makdah-dev/newsletter-fe/pull/1): merged original functional preparation at `9302a84b74e162c5e23f9e5b43c7b88041da9cac`.
+- [PR #2](https://github.com/mo-makdah-dev/newsletter-fe/pull/2): merged the minimal test synchronization correction at `df983142419c817e6ce244489d09b83e3cdfd748`.
+- [Post-merge main CI](https://github.com/mo-makdah-dev/newsletter-fe/actions/runs/49426955680): PASS, including all 13 tests.
+- [Correction PR CI](https://github.com/mo-makdah-dev/newsletter-fe/actions/runs/49425926311): PASS, including all 13 tests.
+- The original failed post-merge run remains available above; no failure is hidden or relabelled successful.
+- The original 2025 head and the first preparation merge remain ancestors; application and dependency source have no diff from the first merged preparation.
+- Source export validation: history/local artifacts excluded; extracted clean installation, types, lint, build and 13/13 tests PASS. Required legal notices remain.
+- The owner explicitly approved merging the correction with historical/intake limits documented after automatic approval review initially rejected it under the earlier conditional instruction. That approval authorizes the merge; it does not establish old favicon rights or official archive-format acceptance. No rejection was bypassed.
+
+Technical readiness of the current-source application: PASS. Historical favicon
+rights remain unverified if full history must be transferred; acceptance of the
+history-free export and official RCS runner/approval remain unverified. These
+limits were not represented as cleared by the successful build or merge.
+
+This report-only update changes no application, dependency or test code. Its
+final merged SHA and workflow are reported at handoff and visible in GitHub's
+default-branch history; `git rev-parse HEAD` identifies the local final checkout.
 
 [Architecture](ARCHITECTURE.md), [functionality](CURRENT_FUNCTIONALITY.md),
 [data model](DATA_MODEL.md), [testing](TESTING.md),

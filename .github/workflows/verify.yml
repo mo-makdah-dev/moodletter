@@ -1,4 +1,4 @@
-name: Verify repository
+name: Verify MoodLetter workspace
 on:
   push:
     branches: [main, 'codex/**']

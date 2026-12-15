@@ -1,10 +1,6 @@
 # Application architecture
 
-MoodLetter is a functional frontend-based newsletter platform intended for future
-full-stack development. Its implemented application is client-only React/TypeScript.
-The preparation extends its original builder, templates, routes, and Zustand
-stores. There is no backend, database, authentication, email transport, or AI
-product feature. Vite bundles all runtime code and Tailwind CSS locally.
+MoodLetter is a newsletter management platform being developed toward a full-stack architecture. The implemented web application uses React/TypeScript and browser-local Zustand persistence. There is currently no backend, database, authentication, email transport or AI product feature. Vite bundles runtime code and Tailwind CSS locally.
 
 ## Routes
 
@@ -46,7 +42,7 @@ intact and writes to their key are blocked for the page lifetime. Storage
 unavailability/quota errors show a persistent warning; in-memory changes are not
 claimed as successfully persisted. See [DATA_MODEL.md](DATA_MODEL.md).
 
-The deterministic seed lives in `src/data/synthetic.ts`. Loading it is an explicit
+The deterministic seed lives in `apps/web/src/data/synthetic.ts`. Loading it is an explicit
 UI action, with replacement confirmation when data already exists. It uses
 reserved example domains and labels its event source `demo-seed`. It never
 silently replaces an existing browser profile.
@@ -73,52 +69,44 @@ history cannot carry a different campaign's palette into a saved draft.
 ## Folder structure
 
 ```text
-src/pages/          Existing editor, recipients, campaigns, details and previews
-src/components/     Shared rendering, navigation and explicit demo-loading UI
-src/zustand/        Persisted models, lifecycle actions and storage diagnostics
-src/data/           Deterministic fictional dataset
-src/utils/          Analytics, validation, dates and lead aggregation
-public/             Original local SVG favicon and third-party notices
+apps/web/src/pages/          Existing editor, recipients, campaigns, details and previews
+apps/web/src/components/     Shared rendering, navigation and explicit demo-loading UI
+apps/web/src/zustand/        Persisted models, lifecycle actions and storage diagnostics
+apps/web/src/data/           Deterministic fictional dataset
+apps/web/src/utils/          Analytics, validation, dates and lead aggregation
+apps/web/public/             Original local SVG favicon and third-party notices
 scripts/            Redacted repository audit and dependency notice generation
 tests/              Playwright end-to-end and offline regression workflows
 docs/               Implemented behavior, models, limitations and verification
 .github/workflows/  Ubuntu 24.04 verification with complete Git history
 ```
 
-## Full-stack direction and repository structure decision
+## Workspace and planned architecture
 
-**Decision: retain the current single-application structure.** The root package
-is independently installable, runnable, buildable and testable. It already has
-separate application source, tests, documentation and verification scripts.
-There is no implemented second application or independently consumed package.
+The root package is `moodletter` and declares `apps/*` and `packages/*` as npm workspace locations.
+The implemented `@moodletter/web` package lives in `apps/web`; root scripts
+delegate dev/build/preview to it. Root TypeScript checks cover the web/Vite
+projects and the root Playwright tests. ESLint retains browser and Node rules.
+Vite resolves `@` to web source and reads optional environment files from the
+repository root. Build output stays in `apps/web/dist`.
 
-Moving this application into `apps/web` now would require changing Vite entry
-paths, TypeScript/ESLint projects, test startup, hosting and CI configuration
-without providing isolation between two actual applications. The current
-store types describe browser state, and some utilities depend on browser
-origins or display concerns. No server contract has been selected. Moving them
-into `packages/shared` would imply cross-application reuse that does not yet
-exist. No empty `apps/api`, shared-package scaffold, API adapter stub or database
-placeholder is created.
+This layout leaves room for an implemented `apps/api` and genuinely shared
+packages later. Neither exists yet. Browser-state types remain with the web
+application because no cross-application contract has been implemented.
 
-The current boundaries are usable for later full-stack work: page components
-render the UI, Zustand stores own browser-local actions/state, and persistence
-is isolated in `src/zustand/storage.ts`. These are current frontend boundaries,
-not an implemented service or database layer. A later repository-layout change
-can be evaluated when a real backend or shared contract supplies a concrete
-reason for one; this is not a selected evaluation milestone.
-
-| Area | Implemented now | Potential direction, not implemented or committed |
+| Area | Implemented | Planned |
 | --- | --- | --- |
-| User interface | React, TypeScript, Vite, Tailwind, React Router | Retain the functional frontend while subsequent architectural decisions are made |
-| State and persistence | Zustand and origin-scoped browser localStorage | Server-backed persistence would require a deliberate future design and data transition |
-| Server | None; campaign delivery and events are local simulations | NestJS is a possible framework named by the owner, not a selected dependency |
-| Database / ORM | None; no schemas or migrations | PostgreSQL and TypeORM are possible future choices |
-| Redis | None | Optional future choice only if an actual requirement justifies it |
-| Shared package | None; current TypeScript models/utilities are frontend-owned | Extract only a genuinely shared contract or utility when there is another consumer |
+| Frontend | React, TypeScript, Vite, Tailwind CSS, Zustand, React Router | Continue as the web workspace |
+| Persistence | Origin-scoped localStorage and browser migration | PostgreSQL with TypeORM |
+| Backend | None; local campaign simulation only | NestJS with TypeScript |
+| Background processing | None | Redis and BullMQ |
+| Verification | Playwright, TypeScript, ESLint, Ubuntu CI | Maintain automated application verification |
 
-REST/GraphQL APIs, server authentication, multi-user behavior, WebSockets,
-background queues, scheduling, server-side analytics and email infrastructure
-are not implemented. These are scope boundaries, not deliberately introduced
-defects or requirements being claimed as completed. No backend stack, milestone
-sequence, personal motivation or evaluation proposal is chosen by this report.
+No API contracts, database schemas/migrations, workers, queues, authentication,
+multi-user system, scheduling or email infrastructure are implemented. The plan
+describes architectural direction, not completed services. Current page/store/
+storage boundaries remain frontend code, with storage isolated in
+`apps/web/src/zustand/storage.ts`.
+
+The root lockfile is authoritative. Run `npm ci` at the root before invoking
+workspace commands. No PostgreSQL, Redis, Docker or external service is required.

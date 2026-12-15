@@ -1,10 +1,6 @@
 # Implemented functionality
 
-This is the functional frontend starting point for a potential full-stack
-newsletter platform. Every capability below runs in the existing web application
-and browser storage. There is no API, database, Redis service or backend process.
-The architectural direction and intentionally retained layout are documented in
-[ARCHITECTURE.md](ARCHITECTURE.md#full-stack-direction-and-repository-structure-decision).
+MoodLetter currently implements the newsletter platform through its web workspace and browser storage. The planned NestJS, PostgreSQL/TypeORM and Redis/BullMQ components are not implemented. See [architecture](ARCHITECTURE.md#workspace-and-planned-architecture).
 
 ## Dashboard and campaigns
 

@@ -1,13 +1,6 @@
-# Genuine limitations and unresolved concerns
+# Current architectural limitations
 
-These are implemented boundaries and observed limitations, not deliberately
-introduced defects or a proposed evaluation milestone list.
-
-The full-stack direction is intentionally not implemented during preparation.
-The current frontend is independently functional. NestJS, PostgreSQL, TypeORM
-and Redis are possible later architectural choices, not dependencies or services
-present in this repository. Retaining the single-application layout avoids a
-premature workspace/shared-package split; see the architecture decision.
+The working web application is in `apps/web`. NestJS/TypeScript, PostgreSQL/TypeORM and Redis/BullMQ are planned components; none is currently implemented or required. These limitations describe actual behavior.
 
 - **Local simulation:** no email is sent; no scheduler, retries, unsubscribe,
   bounce handling, transport, or server-side execution exists. Engagement is
@@ -36,7 +29,7 @@ premature workspace/shared-package split; see the architecture decision.
 - **Testing:** Chromium workflow coverage includes the implemented lifecycle,
   migration, failure reporting, mobile checks and blocked internet egress. It
   does not prove every browser/input/large dataset, permission configuration,
-  race condition or accessibility requirement. Actual RCS image is unverified.
+  race condition or accessibility requirement.
 - **Provisioning:** npm mirrors do not supply Chromium/system libraries. The
   pinned Playwright release is verified on Ubuntu 24.04 CI; provision compatible
   browsers before isolation. No Docker workaround or production service is needed.
@@ -46,16 +39,7 @@ premature workspace/shared-package split; see the architecture decision.
 - **Ownership:** original historical PNG/ICO assets have undocumented provenance.
   Current assets no longer use them, but their Git objects remain. Source/asset
   ownership and any employer/client rights cannot be proven from repository
-  control. No ownership declaration or official acceptance is fabricated.
-- **Licensing:** preserve the default branch's original absence of a project
-  license. The earlier unmerged MIT addition is removed from the proposed tree;
-  dependencies keep their licenses/notices. Private personal repositories do
-  not need an open-source license under the requirements supplied for this task.
+  control. No ownership declaration is fabricated.
+- **Licensing:** the current project is `UNLICENSED` and has no open-source license. Historical license files remain in Git history; dependencies retain their original licenses and notices.
 
-Historical metadata and old favicon objects are excluded from a current-tree
-source-only export. Historical favicon rights still need owner confirmation if
-the intake process requires full Git history; acceptance of a history-free ZIP
-has not been established. These historical findings are not new product changes
-or a claim that the current source contains those old assets. See the final
-readiness report for the exact verification and submission boundary.
-Official evaluation approval must be obtained through Meridian.
+Historical contact metadata and old favicon objects are excluded from a current-tree source export. Distributing full Git history still requires evidence of rights to the old assets. A source export does not grant those permissions. See [engineering verification](ENGINEERING_VERIFICATION.md) and [asset provenance](THIRD_PARTY_NOTICES.md).

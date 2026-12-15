@@ -6,9 +6,9 @@ import tseslint from "typescript-eslint";
 import { globalIgnores } from "eslint/config";
 
 export default tseslint.config([
-  globalIgnores(["dist", ".verification", "playwright-report", "test-results"]),
+  globalIgnores(["**/dist/**", ".verification", "playwright-report", "test-results"]),
   {
-    files: ["src/**/*.{ts,tsx}"],
+    files: ["apps/web/src/**/*.{ts,tsx}"],
     extends: [
       js.configs.recommended,
       tseslint.configs.recommended,
@@ -19,13 +19,13 @@ export default tseslint.config([
       ecmaVersion: 2020,
       globals: globals.browser,
       parserOptions: {
-        project: "./tsconfig.app.json",
+        project: "./apps/web/tsconfig.app.json",
       },
     },
     settings: {
       "import/resolver": {
         typescript: {
-          project: "./tsconfig.app.json",
+          project: "./apps/web/tsconfig.app.json",
         },
       },
     },
@@ -34,7 +34,18 @@ export default tseslint.config([
     },
   },
   {
-    files: ["vite.config.ts", "playwright.config.ts", "tests/**/*.ts"],
+    files: ["apps/web/vite.config.ts"],
+    extends: [js.configs.recommended, tseslint.configs.recommended],
+    languageOptions: {
+      ecmaVersion: 2020,
+      globals: globals.node,
+      parserOptions: {
+        project: "./apps/web/tsconfig.node.json",
+      },
+    },
+  },
+  {
+    files: ["playwright.config.ts", "tests/**/*.ts"],
     extends: [js.configs.recommended, tseslint.configs.recommended],
     languageOptions: {
       ecmaVersion: 2020,

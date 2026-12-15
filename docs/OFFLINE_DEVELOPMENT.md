@@ -2,6 +2,8 @@
 
 ## Provisioning
 
+Run all commands from the workspace root; the frontend lives in `apps/web`.
+
 Use Node.js 24.11.0 (`.nvmrc`) and npm. The package engine also permits supported
 Node 20.19+/22.12+ versions; not every permitted release is tested. The application
 needs no Docker, GPU, audio, PostgreSQL, Redis, SMTP, account, or production data.
@@ -21,7 +23,7 @@ npm test
 On Windows use `npx playwright install chromium`; system libraries are a Linux
 provisioning concern. The committed workflow uses Ubuntu 24.04. Playwright 1.58.2
 needs compatible browser binaries and OS libraries staged beforehand; npm mirrors
-alone do not provide them. The actual RCS image/preinstalled browser is unverified.
+alone do not provide them. Other development images need compatible browser provisioning.
 Do not copy Windows node_modules to Linux. Optional native package records for
 Linux are present in the lockfile. An empty npm cache cannot install fully offline.
 
@@ -53,7 +55,7 @@ domains. Save Draft before leaving the editor. Real emails are never sent.
 
 ## Configuration and egress verification
 
-No .env file is required. Leave `VITE_ALLOW_EXTERNAL_LINKS` unset/false for
+No .env file is required. Vite reads optional environment files from the repository root. Leave `VITE_ALLOW_EXTERNAL_LINKS` unset/false for
 isolated sessions. The existing connected-mode opt-in is documented in
 `.env.example`; changing it needs a restart/rebuild. Never put secrets in public
 Vite variables. Local CTA routes remain usable with no external traffic.
@@ -62,7 +64,7 @@ Browser tests run a loopback preview, block every off-origin request, monitor
 attempted requests, and require zero unexpected attempts or browser page errors.
 `context.setOffline(true)` would block the local server too, so it is not used.
 These checks demonstrate covered runtime workflows under blocked external egress;
-they are not evidence of access to or approval by the official RCS runner.
+they cover the tested application workflows, not every possible browser or configuration.
 
 Browser storage tools can back up or explicitly clear `groups-storage` and
 `campaigns-storage`. Corrupt values remain intact until recovered/cleared and

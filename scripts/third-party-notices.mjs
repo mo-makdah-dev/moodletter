@@ -13,7 +13,8 @@ const notices = ['THIRD-PARTY NOTICES', '',
 let installed = 0;
 const missing = [];
 for (const [path, info] of Object.entries(lock.packages).sort(([a], [b]) => a.localeCompare(b))) {
-  if (!path) continue;
+  // Workspace packages are first-party source, not third-party dependencies.
+  if (!path || info.link || !path.includes('node_modules/')) continue;
   const name = path.slice(path.lastIndexOf('node_modules/') + 13);
   inventory.push(`| ${name} | ${info.version} | ${info.license ?? 'UNDECLARED'} | ${info.dev ? 'development' : 'runtime/build'} |`);
   if (!existsSync(join(path, 'package.json'))) continue;
@@ -49,7 +50,7 @@ if (missing.length) {
   console.error('Installed packages without a root license/notice file:', missing.join(', '));
   process.exitCode = 1;
 } else {
-  writeFileSync('public/third-party-notices.txt', notices.join('\n') + '\n');
+  writeFileSync('apps/web/public/third-party-notices.txt', notices.join('\n') + '\n');
   writeFileSync('docs/DEPENDENCY_LICENSES.md', inventory.join('\n') + '\n');
   console.log(`Wrote notices for ${installed} installed packages and a complete lockfile inventory.`);
 }

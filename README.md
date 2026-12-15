@@ -1,50 +1,77 @@
-# MoodLetter — Newsletter Management
+# MoodLetter
 
-An existing React/TypeScript application for composing themed newsletters, managing recipient groups and exploring simulated campaign engagement. All application data stays in this browser's localStorage. **Send saves a local campaign; it does not deliver email.**
+A personal newsletter management platform for creating campaigns, managing audiences, designing newsletters and tracking campaign engagement. MoodLetter is being developed toward a full-stack architecture; the current working application runs locally in the browser.
 
-MoodLetter is a functional frontend-based newsletter platform intended for future
-full-stack development. No backend or database is implemented. The existing
-single-application structure is retained; the [architecture decision](docs/ARCHITECTURE.md#full-stack-direction-and-repository-structure-decision)
-explains why a workspace split is deferred until a real second application or
-shared contract exists. Possible backend technologies remain undecided.
+## Existing functionality
 
-## Local quick start
+- Compose newsletters with four themes, three palettes per theme and a live preview.
+- Save, reopen and edit drafts; duplicate, delete and manage campaigns.
+- Create and edit recipient groups and memberships, assign existing recipients, and search/filter audiences.
+- Simulate campaign delivery and record local recipient-preview opens and clicks.
+- View campaign details, engagement summaries and campaign comparisons.
+- Load deterministic fictional demonstration data and use responsive desktop/mobile layouts.
+- Persist groups, drafts and campaigns in browser localStorage, with legacy-data migration and visible storage-failure warnings.
 
-Use Node.js 24.11.0 (`.nvmrc`) and npm. Install dependencies through the available npm registry/mirror during environment setup:
+**Send records a local simulation; no real email is delivered.** Engagement is explicitly synthetic. Saved data belongs to one browser profile and origin. Save Draft before navigating away; unsaved changes are not autosaved. See [implemented functionality](docs/CURRENT_FUNCTIONALITY.md).
+
+## Stack and architectural direction
+
+| Component | Technology | Status |
+| --- | --- | --- |
+| Frontend | React, TypeScript, Vite, Tailwind CSS, Zustand and React Router | Implemented |
+| Automated verification | Playwright, TypeScript and ESLint | Implemented |
+| Backend | NestJS and TypeScript | Planned; no server or API exists |
+| Database | PostgreSQL and TypeORM | Planned; no database, schema or migration exists |
+| Background processing | Redis and BullMQ | Planned; no worker, queue or scheduler exists |
+
+The root npm workspace contains the independently runnable web application. Future backend and shared packages can be added when implemented; no empty backend or shared-package placeholders are present. Planned services are not dependencies and are not required for current development. See [architecture](docs/ARCHITECTURE.md).
+
+## Repository structure
+
+```text
+apps/web/
+  src/                 Pages, templates, browser stores, utilities and synthetic data
+  public/              Local assets, notices and static-host fallback
+  index.html           Browser entry
+  vite.config.ts       Web build and root environment configuration
+  tsconfig*.json       Frontend and Vite TypeScript projects
+  package.json         @moodletter/web
+docs/                  Architecture, setup, behavior, verification and screenshots
+scripts/               Repository audit and dependency-notice generation
+tests/                 Application and offline Playwright workflows
+third_party/           Required upstream license supplements
+.github/workflows/     Ubuntu automated verification
+package.json           moodletter workspace and root development commands
+package-lock.json      Locked workspace dependencies
+```
+
+## Installation and development
+
+Use Node.js **24.11.0** (`.nvmrc`) and npm. From the repository root:
 
 ```sh
-npm ci --no-audit --no-fund
+npm ci
+npm run dev
+```
+
+Open the local address printed by Vite (normally `http://localhost:5173`). For a fixed loopback origin:
+
+```sh
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Open `http://127.0.0.1:5173`. No accounts, credentials, backend, Docker, PostgreSQL or Redis are needed. Open Campaigns and choose **Load synthetic demo** for deterministic fictional campaigns, recipients, groups and engagement. Existing browser data requires confirmation before replacement. An empty profile can also be used with synthetic recipients such as `Alex Example <alex@example.com>`.
+Open Campaigns and choose **Load synthetic demo** for fictional recipients, groups, campaigns and engagement. Replacing existing browser data requires confirmation. No account, credentials, PostgreSQL, Redis, Docker or external service is required.
 
-## Existing workflows
+Build and preview production output:
 
-- **Builder `/`:** four themes, three color variants each, existing plain-text editor, live preview, group selection, draft save/reopen/edit and simulated send.
-- **Recipients `/recipients`:** group and member CRUD, existing-recipient assignment, search/filter and reserved example-domain validation.
-- **Campaigns `/campaigns`:** data-derived dashboard, status filters/search, edit/duplicate/delete, comparison and explicitly simulated statistics.
-- **Campaign details `/campaigns/:id`:** content preview and source-labelled synthetic engagement log.
-- **Recipient preview `/view/:id`:** display a campaign by recipient-link ID and record local opened/clicked flags.
-
-Groups, saved drafts and campaigns persist across reloads in the same browser and origin. Save Draft before leaving the editor; unsaved fields are not autosaved. Version-0 campaigns migrate without deleting original records. Storage failures produce visible warnings. Preview links are not shared server records. There is no real email delivery, rich-text editor, CSV import/export, authentication or remote analytics.
-
-## Stack and structure
-
-React 19, TypeScript 5.8, Vite 7, Tailwind CSS 4, Zustand 5, React Router 7, React Modal, React Select and Lucide icons. Exact versions are in `package-lock.json`. The original application structure and Git history are preserved.
-
-```text
-src/pages/          Builder, recipient management, campaigns and previews
-src/components/     Shared templates, navigation and UI
-src/zustand/        Types, actions and persisted browser stores
-src/utils/          Date and lead aggregation helpers
-public/             Local favicon and required third-party notices
-tests/              Synthetic Playwright workflow checks
-scripts/            Redacted history audit and attribution generation
-docs/               Architecture, actual behavior, setup and readiness report
+```sh
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-## Build and verification
+Output is written to `apps/web/dist`. Browser persistence is origin-scoped, so changing the hostname or port changes which local records are visible. Vercel uses the root build command/output configuration; the web public directory contains Azure's static-host route fallback. Hosted deployment is optional.
+
+## Testing and maintenance
 
 ```sh
 npm run check
@@ -53,41 +80,37 @@ npm run notices
 npm run build
 npx playwright install chromium
 npm test
-npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+npm run audit:repository
 ```
 
-The browser install belongs to the provisioning phase. On Linux, preinstall Chromium system libraries (`npx playwright install --with-deps chromium` where authorized). `npm test` requires a build and starts its own production preview at port 4173. `npm run audit:repository` performs a redacted heuristic scan of tracked files and reachable Git history. The Ubuntu GitHub workflow runs installation, checks, production build and browser tests.
+All commands run from the root. The 13 browser tests use a production preview on port 4173, fresh contexts, one worker and no retries. They cover campaign/recipient workflows, persistence, storage failures, responsive layouts and blocked external network requests. On Linux provision Chromium libraries with `npx playwright install --with-deps chromium`. Provision browsers before restricting network access.
 
-## Offline operation
+The web package can also be run directly with `npm run dev --workspace @moodletter/web`. Install the workspace from the root so the single lockfile remains authoritative. See [testing](docs/TESTING.md) and the [engineering verification record](docs/ENGINEERING_VERIFICATION.md).
 
-Once dependencies and a compatible local browser are provisioned, runtime needs only the local server. Assets and styles are local; system fonts and bundled icons require no CDN. No external APIs or production services are used. External CTA navigation is disabled by default while local click tracking remains functional. The optional `VITE_ALLOW_EXTERNAL_LINKS=true` setting restores connected navigation after a restart/rebuild. No environment file is required; see `.env.example`.
+## Local and offline operation
 
-An npm mirror does not provision Playwright browser binaries. An empty npm cache cannot install packages completely offline. There is no service worker: keep the loopback server running. See [offline setup](docs/OFFLINE_DEVELOPMENT.md) for the exact boundary and commands.
+Runtime needs only the local server once dependencies are installed. Assets, styles and icons are bundled locally, fonts use the system stack, and no external APIs or email providers are contacted. External CTA navigation is disabled by default while local click tracking still works.
 
-## Documentation
+No environment file is required. The optional root `.env.example` documents `VITE_ALLOW_EXTERNAL_LINKS`; Vite reads root environment files. Enabling external navigation requires a restart/rebuild. Public Vite variables must never contain secrets. Keep the local server running; there is no service worker or standalone file mode. See [offline development](docs/OFFLINE_DEVELOPMENT.md).
 
-Working-app captures: [dashboard](docs/screenshots/dashboard.png), [mobile editor](docs/screenshots/builder-mobile.png), [recipient groups](docs/screenshots/recipients-mobile.png), and [campaign preview](docs/screenshots/campaign-preview.png). All contain synthetic data.
+## Application screenshots
 
-The [dashboard overview](docs/screenshots/dashboard-overview.png) shows the local
-seed's actual totals and comparison. Thirteen Chromium regressions cover the
-functional baseline, storage migration/failures, browser history and narrow
-layouts, with off-origin requests blocked and monitored.
+These captures show the existing application with synthetic data.
 
-- [Architecture, routes and data models](docs/ARCHITECTURE.md)
-- [Current functionality](docs/CURRENT_FUNCTIONALITY.md)
-- [Data models, migration and deterministic seed](docs/DATA_MODEL.md)
-- [Testing commands and workflow coverage](docs/TESTING.md)
-- [Local/offline development and verification](docs/OFFLINE_DEVELOPMENT.md)
-- [Known limitations and incomplete capabilities](docs/KNOWN_LIMITATIONS.md)
-- [Repository readiness and unresolved concerns](docs/REPOSITORY_READINESS.md)
-- [Licensing and asset provenance](docs/THIRD_PARTY_NOTICES.md)
-- [Locked dependency license inventory](docs/DEPENDENCY_LICENSES.md)
+![Campaign dashboard](docs/screenshots/dashboard-overview.png)
+![Newsletter preview](docs/screenshots/campaign-preview.png)
+![Mobile newsletter editor](docs/screenshots/builder-mobile.png)
+![Mobile recipient management](docs/screenshots/recipients-mobile.png)
 
-## License and provenance
+## Current architectural limitations
 
-The original default branch has no project license, and this preparation preserves that status. The earlier unmerged preparation's MIT addition is removed from the proposed tree; no open-source license is added solely for evaluation eligibility. Package metadata is marked `UNLICENSED`, which does not grant redistribution rights or change dependency licenses. Dependencies retain their original licenses; keep [third-party notices](public/third-party-notices.txt) beside distributed builds. The app serves these notices locally at `/third-party-notices.txt`.
+The implemented application has browser-local persistence and simulated delivery/engagement. There is no backend, shared account storage, authentication, email transport, scheduling or background processing. The editor uses plain text and configured themes. Browser-data backup and recovery remain manual. These limits describe current behavior; planned components are not claimed as implemented. See [known limitations](docs/KNOWN_LIMITATIONS.md) and [data models](docs/DATA_MODEL.md).
 
-Historical commit metadata contains a personal/work contact identity, and historical binary icons have undocumented provenance. Those concerns remain in the readiness report because this preparation does not rewrite history, fabricate ownership evidence or assert official Alignerr approval. The original public repository and development history remain available at [mo-makdah-dev/newsletter-fe](https://github.com/mo-makdah-dev/newsletter-fe).
+## Licensing and development provenance
+
+The current project has no open-source license and package metadata is `UNLICENSED`. This grants no redistribution rights and does not change dependency licenses. Preserve the [third-party notices](apps/web/public/third-party-notices.txt), served locally at `/third-party-notices.txt`, with distributed builds.
+
+Authentic development history is preserved at [mo-makdah-dev/moodletter](https://github.com/mo-makdah-dev/moodletter). Historical commit contact metadata and old PNG/ICO favicon objects remain in Git history. The old assets are not used or included in current-tree source exports; their redistribution provenance is unverified. See [licensing and asset provenance](docs/THIRD_PARTY_NOTICES.md). No ownership evidence is fabricated.
 
 ## AI development tools — original disclosure retained
 
@@ -109,4 +132,4 @@ Used for color selection, theme ideas, and generating sample data. Also helped w
 
 Handled folder organization and code refactoring. Also helped with initial HTML/CSS structures through the development process.
 
-The repository preparation was assisted by OpenAI Codex. These are development-tool disclosures; the application itself contains no AI development, inference, training or evaluation functionality.
+Repository maintenance and workspace organization were also assisted by OpenAI Codex. These are development-tool disclosures; the application contains no model inference, training or AI service.

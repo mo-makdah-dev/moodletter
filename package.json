@@ -1,36 +1,27 @@
 {
-  "name": "newsletter-fe",
+  "name": "moodletter",
+  "description": "A newsletter management platform for creating campaigns, managing audiences, designing newsletters and tracking campaign engagement.",
   "private": true,
   "version": "0.0.0",
   "license": "UNLICENSED",
   "type": "module",
+  "workspaces": ["apps/*", "packages/*"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mo-makdah-dev/moodletter.git"
+  },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "npm run dev --workspace @moodletter/web --",
+    "build": "npm run build --workspace @moodletter/web",
     "lint": "eslint .",
-    "preview": "vite preview",
+    "preview": "npm run preview --workspace @moodletter/web --",
     "check": "tsc -b --pretty false",
     "test": "playwright test",
     "audit:repository": "node scripts/audit-repository.mjs",
     "notices": "node scripts/third-party-notices.mjs"
-  },
-  "dependencies": {
-    "@tailwindcss/vite": "^4.1.12",
-    "@types/react-router-dom": "^5.3.3",
-    "lucide-react": "^0.542.0",
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1",
-    "react-modal": "^3.16.3",
-    "react-router-dom": "^7.8.2",
-    "react-select": "^5.10.2",
-    "react-spinners": "^0.17.0",
-    "tailwindcss": "^4.1.12",
-    "uuid": "^12.0.0",
-    "yaml": "^2.4.2",
-    "zustand": "^5.0.8"
   },
   "devDependencies": {
     "@eslint/js": "^9.33.0",

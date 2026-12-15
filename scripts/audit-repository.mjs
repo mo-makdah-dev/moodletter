@@ -11,7 +11,7 @@ const patterns = [
 const emailPattern = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
 const isSynthetic = (value) => /@(?:example\.(?:com|net|org)|[^@]*\.(?:test|invalid)|localhost|(?:[\w.-]+\.)?noreply\.github\.com)$/i.test(value);
 
-const isAttribution = (path) => path === 'public/third-party-notices.txt' || path.startsWith('third_party/licenses/');
+const isAttribution = (path) => path === 'public/third-party-notices.txt' || path === 'apps/web/public/third-party-notices.txt' || path.startsWith('third_party/licenses/');
 function scan(buffer, attribution = false) {
   if (buffer.includes(0)) return { binary: true, categories: [] };
   const source = buffer.toString('utf8');
@@ -58,7 +58,7 @@ const identities = git('log', '--all', '--format=%ae%n%ce').toString().trim().sp
 const personalIdentities = new Set(identities.filter((value) => value && !isSynthetic(value)));
 const messageResult = scan(git('log', '--all', '--format=%B'));
 const report = {
-  scope: 'Current tracked files and all unique blobs, messages and author/committer email metadata reachable from locally fetched refs; matched values are redacted.',
+  scope: 'Current tracked and untracked nonignored files and all unique blobs, messages and author/committer email metadata reachable from locally fetched refs; matched values are redacted.',
   commits: Number(git('rev-list', '--count', '--all').toString()),
   blobs,
   current,
@@ -66,7 +66,7 @@ const report = {
   binaryObjects,
   commitMessageFindings: messageResult.categories,
   nonExampleCommitEmailIdentities: personalIdentities.size,
-  attribution: 'Copyright contact addresses in third_party/licenses/ and public/third-party-notices.txt are intentionally retained; credential patterns are still checked there.',
+  attribution: 'Copyright contact addresses in third_party/licenses/ and current/historical web third-party notices are intentionally retained; credential patterns are still checked there.',
   limitations: 'Heuristic scan; does not prove absence of secrets or ownership. Binary assets require separate review. Unreachable objects, other services and browser profiles are outside scope.',
 };
 console.log(JSON.stringify(report, null, 2));

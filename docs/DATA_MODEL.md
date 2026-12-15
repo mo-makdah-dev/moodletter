@@ -1,6 +1,6 @@
 # Data model and browser persistence
 
-Types are defined in `src/zustand/types.ts`. All data is local to one browser
+Types are defined in `apps/web/src/zustand/types.ts`. All data is local to one browser
 profile and origin. There is no remotely shared account or campaign store.
 
 | Model | Stored fields |
@@ -14,7 +14,7 @@ profile and origin. There is no remotely shared account or campaign store.
 | EngagementEvent | `id`, `linkId`, `type` (`open` or `click`), ISO `createdAt`, `source` |
 
 Theme names and the four original palettes are configured in
-`src/pages/BuildPage/logic/data.tsx`. Icons are rendered from theme names and
+`apps/web/src/pages/BuildPage/logic/data.tsx`. Icons are rendered from theme names and
 are not stored as JSON. Campaign IDs, link IDs, and non-seed event IDs are
 generated locally with UUIDs.
 

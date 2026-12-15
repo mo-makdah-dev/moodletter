@@ -1,12 +1,14 @@
 # Licensing and third-party materials
 
-The current project has no open-source license. Package metadata is `UNLICENSED`; this grants no new rights and does not relicense dependencies, third-party designs, trademarks or historical assets. Repository control and commit authorship alone do not prove legal ownership.
+The current original MoodLetter source, documentation and original assets are licensed under the [MIT License](../LICENSE), with `Copyright (c) 2026 mo-makdah-dev`. The owner explicitly authorized this release and confirmed the necessary rights. The root and web package metadata and workspace lockfile identify this project license as MIT. This records the owner's confirmation, not an independent certification of title.
+
+Third-party dependencies, upstream license supplements, designs and trademarks retain their own applicable terms. The root LICENSE does not replace those terms or grant rights to third-party materials. Historical PNG/ICO assets with unverified provenance are expressly outside this project MIT grant. Repository control and commit authorship alone do not establish their ownership.
 
 Historical commits and their license files remain intact. This document describes the current source and does not determine historical licensing rights.
 
 ## Current assets and distribution notices
 
-- `apps/web/public/icon.svg` is an original geometric envelope created during repository maintenance; no third-party source asset was used for it. No new open-source license is added by this pass.
+- `apps/web/public/icon.svg` is an original geometric envelope created during repository maintenance; no third-party source asset was used for it. It is included in the owner-authorized MIT release of original current assets.
 - `docs/screenshots/` contains Playwright captures of this application with fictional seed/test data, generated from the running application. They are not imported stock images or evidence of real campaign activity.
 - Lucide icons are bundled from `lucide-react`; its installed license includes ISC terms and the MIT notice for portions derived from Feather. Both are preserved verbatim in `apps/web/public/third-party-notices.txt`.
 - There are no hosted fonts, stock photographs, audio or remote image dependencies in the application. The CSS uses a system font stack.

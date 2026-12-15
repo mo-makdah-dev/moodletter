@@ -1,6 +1,6 @@
 # Application architecture
 
-MoodLetter is a newsletter management platform being developed toward a full-stack architecture. The implemented web application uses React/TypeScript and browser-local Zustand persistence. There is currently no backend, database, authentication, email transport or AI product feature. Vite bundles runtime code and Tailwind CSS locally.
+MoodLetter is a newsletter management platform being developed toward a full-stack architecture with a planned focus on reliable campaign scheduling and locally simulated delivery processing. The implemented web application uses React/TypeScript and browser-local Zustand persistence. There is currently no backend, database, authentication, email transport or AI product feature. Vite bundles runtime code and Tailwind CSS locally.
 
 ## Routes
 
@@ -99,7 +99,7 @@ application because no cross-application contract has been implemented.
 | Frontend | React, TypeScript, Vite, Tailwind CSS, Zustand, React Router | Continue as the web workspace |
 | Persistence | Origin-scoped localStorage and browser migration | PostgreSQL with TypeORM |
 | Backend | None; local campaign simulation only | NestJS with TypeScript |
-| Background processing | None | Redis and BullMQ |
+| Scheduling and delivery | None | Custom PostgreSQL-backed engine, independent TypeScript workers and local simulation |
 | Verification | Playwright, TypeScript, ESLint, Ubuntu CI | Maintain automated application verification |
 
 No API contracts, database schemas/migrations, workers, queues, authentication,
@@ -109,4 +109,77 @@ storage boundaries remain frontend code, with storage isolated in
 `apps/web/src/zustand/storage.ts`.
 
 The root lockfile is authoritative. Run `npm ci` at the root before invoking
-workspace commands. No PostgreSQL, Redis, Docker or external service is required.
+workspace commands. No database, worker service, Docker or external API is required.
+
+## Unresolved scheduling and delivery problems
+
+The confirmed future direction uses NestJS, PostgreSQL and TypeORM with a
+custom PostgreSQL-backed scheduling/delivery engine and independent TypeScript
+worker processes. All delivery processing targets a local simulation. These
+components do not exist in the current application, and no new runtime
+dependency is introduced by this documentation.
+
+The following diagram distinguishes working browser behavior from conceptual
+future components. Dotted arrows describe planned integration only.
+
+```mermaid
+flowchart LR
+  Web["Web application - implemented"] --> Storage["Browser localStorage - implemented"]
+  Web -. planned .-> API["NestJS backend - planned"]
+  API -. planned .-> DB["PostgreSQL / TypeORM - planned"]
+  Workers["Independent TypeScript workers - planned"] -. planned .-> DB
+  Workers -. planned .-> Simulation["Local delivery simulation - planned"]
+```
+
+| Unresolved problem | Future design question |
+| --- | --- |
+| Transactional job creation | How should campaign changes and creation of their jobs remain consistent across transaction failure? |
+| Concurrent worker coordination | How should independent workers cooperate without conflicting ownership? |
+| Atomic job claiming | What constitutes an indivisible claim, and when does it become valid? |
+| Leases and expired-lease recovery | How should ownership expire and recovery interact with a stalled or returning worker? |
+| Idempotent delivery recording | What identifies one logical simulated delivery across repeated execution? |
+| Duplicate prevention | How should repeat work avoid duplicate persisted simulated outcomes? |
+| Retry policies | Which failures should retry, and what termination rules apply? |
+| Transient and permanent failures | How should simulated outcomes be classified and recorded consistently? |
+| Cancellation, pause and resume | Where are the applicable state-transition boundaries, including already running work? |
+| Coordinated delivery rate limits | How should multiple workers respect a shared limit? |
+| Crash recovery | How should interrupted jobs regain progress without permanent loss? |
+| Delivery-state consistency | How should job, delivery and campaign states remain mutually consistent? |
+| Progress reconciliation | How should displayed campaign progress agree with persisted outcomes? |
+| Event aggregation | How should derived statistics account for repeated processing and stored events? |
+
+These are open engineering problems, not completed capabilities or a selected
+implementation. No database schema, TypeORM entity, SQL locking algorithm,
+lease duration, retry formula, worker protocol, API contract, benchmark or
+supported throughput is chosen here. No future backend test or failure-injection
+infrastructure is implemented.
+
+### Recording semantics and delivery boundary
+
+Exactly-once recording of simulated deliveries within a controlled database
+system is a distinct property from exactly-once delivery through an external
+email provider. A future database design may aim to record one logical simulated
+outcome despite repeat execution; that property must be demonstrated and is
+not currently provided by an implemented backend. It must not be described as
+a guarantee about external email delivery.
+
+The backend plan uses local simulated delivery. Real SMTP/provider integration
+and actual mass-email transmission are outside this direction and this
+maintenance task. Existing browser previews/events remain local simulations.
+
+### Future verification properties
+
+When a backend exists, relevant properties to specify and verify include:
+
+- Concurrent workers do not claim the same active job.
+- Expired jobs/claims can be recovered.
+- Worker termination does not permanently lose jobs.
+- Repeated execution does not duplicate simulated delivery records.
+- Permanent failures do not retry indefinitely.
+- Campaign cancellation prevents new claims after the applicable state transition;
+  the treatment of already running work remains a design question.
+- Campaign statistics reconcile with persisted delivery outcomes.
+
+These are future verification considerations, not existing tests or recorded
+results. Their eventual definitions and test scenarios depend on the future
+design. No performance numbers or failure-recovery guarantees are claimed.

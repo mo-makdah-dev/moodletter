@@ -7,7 +7,7 @@ The working web application is in `apps/web`. NestJS/TypeScript, PostgreSQL/Type
   explicitly synthetic/local and counts unique recipient interactions, not
   repeated activity or verified delivery.
 - **Browser-local persistence:** one origin/profile owns its data. Clearing it
-  loses records; preview URLs do not share campaigns with an independent browser.
+  removes stored records. Recipient preview URLs use records saved in that browser.
   There is no backend, account isolation, cross-tab synchronization, import/export,
   transaction across stores, or concurrent-edit conflict handling. Loading demo
   data writes two storage keys, not one atomic database transaction.

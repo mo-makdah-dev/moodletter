@@ -24,7 +24,7 @@ On Windows use `npx playwright install chromium`; system libraries are a Linux
 provisioning concern. The committed workflow uses Ubuntu 24.04. Playwright 1.58.2
 needs compatible browser binaries and OS libraries staged beforehand; npm mirrors
 alone do not provide them. Other development images need compatible browser provisioning.
-Do not copy Windows node_modules to Linux. Optional native package records for
+Install dependencies separately on each operating system. Optional native package records for
 Linux are present in the lockfile. An empty npm cache cannot install fully offline.
 
 ## Run the application

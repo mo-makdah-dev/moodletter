@@ -22,6 +22,13 @@ The inventory includes MIT, ISC, BSD, Apache, Python, CC BY data and MPL license
 
 The original README disclosed design inspiration from Lovable.dev, coding assistance from GitHub Copilot, colors/themes/sample-data assistance from GPT/ChatGPT, and organization/refactoring/initial markup assistance from Cursor. That disclosure remains in the README. This preparation was also assisted by OpenAI Codex. No model inference, training or AI service is implemented by this application.
 
-There is no supplied assignment record or asset provenance record establishing the rights to all historical materials. A work-domain address in original commit metadata is a reason to confirm whether any employer or client rights apply; it is not evidence that they do. The owner must establish any such rights before claiming the entire reachable history is cleared. This preparation neither fabricates ownership nor grants permission for material the owner does not own.
+The two historical PNG/ICO favicon objects have no supplied provenance record.
+They are not used by the current application and are excluded from a current-tree
+source-only export. If full Git history must be transferred, their redistribution
+rights require owner confirmation. No actual employer/client ownership claim was
+found in the reviewed source; a commit contact domain alone is not evidence of
+one. This review does not certify title to the entire historical repository or
+grant rights the owner does not have. Submission-format acceptance for a
+history-free export has not been established; see the final readiness report.
 
 No official Alignerr eligibility or acceptance decision is asserted.
